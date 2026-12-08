@@ -1,0 +1,9 @@
+{
+  "question": "Qual o valor do timeout de requisição HTTP do cliente e em qual arquivo e linha ele está configurado?",
+  "path": "src/http/client_config.py",
+  "line": 4,
+  "value": "REQUEST_TIMEOUT_S = 30",
+  "numeric_value": 30,
+  "unit": "seconds",
+  "scope": "client"
+}

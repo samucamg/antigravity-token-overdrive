@@ -1,0 +1,11 @@
+run_id,seed,mode,task,model_calls,input_tokens,output_tokens,total_latency_ms,accuracy,source
+SIM-DIR-001,42,direct,find_client_timeout,5,18640,555,5318,1,simulated
+SIM-DEL-001,42,delegated,find_client_timeout,1,2728,188,1704,1,simulated
+SIM-DIR-002,42,direct,find_client_timeout,5,18390,735,4664,0,simulated
+SIM-DEL-002,42,delegated,find_client_timeout,1,2595,193,1838,1,simulated
+SIM-DIR-003,42,direct,find_client_timeout,3,13947,366,5266,1,simulated
+SIM-DEL-003,42,delegated,find_client_timeout,1,3058,206,1825,1,simulated
+SIM-DIR-004,42,direct,find_client_timeout,4,14052,632,5450,1,simulated
+SIM-DEL-004,42,delegated,find_client_timeout,1,2932,201,1884,1,simulated
+SIM-DIR-005,42,direct,find_client_timeout,4,14836,460,4578,1,simulated
+SIM-DEL-005,42,delegated,find_client_timeout,1,2852,218,1870,1,simulated

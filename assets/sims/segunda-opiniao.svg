@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="190" viewBox="0 0 284 190" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Segunda opinião</title><desc id="descricao">Uma proposta recebe revisão independente e segue para decisão.</desc>
+<rect width="284" height="190" rx="10" fill="#121a32"/>
+<g fill="#f1f3ff" font-family="system-ui,sans-serif" font-weight="650">
+<text x="16" y="33" font-size="17">Segunda opinião</text>
+<path d="M94 113H103 M182 113H191" fill="none" stroke="#aebcff" stroke-width="2"/>
+<g><rect x="16" y="92" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="54" y="118" font-size="12" text-anchor="middle">Proposta</text></g><g><rect x="104" y="92" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="142" y="118" font-size="12" text-anchor="middle">Revisão</text></g><g><rect x="192" y="92" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="230" y="118" font-size="12" text-anchor="middle">Decisão</text></g>
+</g></svg>

@@ -1,0 +1,11 @@
+# Arquivos ignorados pelo agente Gemini
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+coverage/
+.cache/
+*.log
+tmp/

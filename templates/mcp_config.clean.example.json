@@ -1,0 +1,13 @@
+{
+  "_comment_header": {
+    "description": "Exemplo limpo e mínimo de configuração MCP",
+    "efeito_esperado_no_cliente": "Expõe apenas servidores MCP estritamente necessários para a sessão, evitando carregar dezenas de schemas de ferramentas e instruções pesadas na janela de contexto.",
+    "efeito_validado": "NÃO (a validar no cliente)"
+  },
+  "mcpServers": {
+    "filesystem-scoped": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./src"]
+    }
+  }
+}

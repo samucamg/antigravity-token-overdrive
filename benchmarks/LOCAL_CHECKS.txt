@@ -1,0 +1,90 @@
+================================================================================
+REGISTRO DE VALIDAÇÃO LOCAL DOS SCRIPTS - ANTIGRAVITY TOKEN OVERDRIVE
+Data: 2026-12-08
+================================================================================
+
+--- [1] Teste Unitário da Fixture demo-project (Diferenciação de Timeouts) ---
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+System.Management.Automation.RemoteException
+OK
+
+--- [2] Auditoria de Inchaço de Contexto via Python (tools/audit_context_bloat.py) ---
+============================================================
+AUDITORIA DE INCHAÇO DE CONTEXTO
+============================================================
+Diretório auditado : E:/Projetos/antigravity-token-overdrive/fixtures/context-bloat
+Total de arquivos   : 5
+Total de bytes      : 1819 bytes
+Estimativa de tokens: 455 tokens (bytes / 4)
+Nota da estimativa  : Estimativa baseada na heurística padrão de 1 token a cada ~4 bytes (UTF-8). O valor real varia com o tokenizer do modelo.
+Aviso importante    : Um arquivo configurado não prova que foi enviado ao modelo.
+------------------------------------------------------------
+Arquivos de configuração declarados (5):
+  - .geminiignore (122 bytes, ~30 tokens)
+  - .rules/performance.md (195 bytes, ~49 tokens)
+  - .rules/security.md (238 bytes, ~60 tokens)
+  - GEMINI.md (614 bytes, ~154 tokens)
+  - mcp_config.json (650 bytes, ~162 tokens)
+------------------------------------------------------------
+Servidores MCP declarados (3):
+  - fake-database (origem: mcp_config.json) | comando: npx | vars de ambiente: [DB_PASSWORD]
+  - fake-search (origem: mcp_config.json) | comando: node | vars de ambiente: [SEARCH_API_KEY, AUTH_BEARER]
+  - fake-filesystem (origem: mcp_config.json) | comando: npx | vars de ambiente: [nenhuma]
+============================================================
+
+--- [3] Auditoria de Inchaço de Contexto via pwsh (tools/audit_context_bloat.ps1) ---
+============================================================
+AUDITORIA DE INCHAÇO DE CONTEXTO
+============================================================
+Diretório auditado : E:/Projetos/antigravity-token-overdrive/fixtures/context-bloat
+Total de arquivos   : 5
+Total de bytes      : 1819 bytes
+Estimativa de tokens: 455 tokens (bytes / 4)
+Nota da estimativa  : Estimativa baseada na heurística padrão de 1 token a cada ~4 bytes (UTF-8). O valor real varia com o tokenizer do modelo.
+Aviso importante    : Um arquivo configurado não prova que foi enviado ao modelo.
+------------------------------------------------------------
+Arquivos de configuração declarados (5):
+  - .geminiignore (122 bytes, ~30 tokens)
+  - .rules/performance.md (195 bytes, ~49 tokens)
+  - .rules/security.md (238 bytes, ~60 tokens)
+  - GEMINI.md (614 bytes, ~154 tokens)
+  - mcp_config.json (650 bytes, ~162 tokens)
+------------------------------------------------------------
+Servidores MCP declarados (3):
+  - fake-database (origem: mcp_config.json) | comando: npx | vars de ambiente: [DB_PASSWORD]
+  - fake-search (origem: mcp_config.json) | comando: node | vars de ambiente: [SEARCH_API_KEY, AUTH_BEARER]
+  - fake-filesystem (origem: mcp_config.json) | comando: npx | vars de ambiente: [nenhuma]
+============================================================
+
+--- [4] Comparação de Saída JSON dos CLIs (Python vs pwsh) ---
+SUCESSO: Os outputs JSON dos CLIs Python e PowerShell são IDÊNTICOS!
+
+--- [5] Simulação Determinística de Tokens (benchmarks/run_token_simulation.py) ---
+[SIMULATED] Iniciando simulação determinística com seed=42, pares=5
+[SIMULATED] Arquivo CSV gerado em: E:\Projetos\antigravity-token-overdrive\benchmarks\sample_runs.csv
+[SIMULATED] Total de rodadas simuladas geradas: 10
+  [SIMULATED] SIM-DIR-001 | modo: direct | chamadas: 5 | in_tokens: 18640 | latência: 5318ms | fonte: simulated
+  [SIMULATED] SIM-DEL-001 | modo: delegated | chamadas: 1 | in_tokens: 2728 | latência: 1704ms | fonte: simulated
+  [SIMULATED] SIM-DIR-002 | modo: direct | chamadas: 5 | in_tokens: 18390 | latência: 4664ms | fonte: simulated
+  [SIMULATED] SIM-DEL-002 | modo: delegated | chamadas: 1 | in_tokens: 2595 | latência: 1838ms | fonte: simulated
+  [SIMULATED] ... (demais rodadas salvas no arquivo)
+
+--- [6] Avaliação de Resposta Esperada (benchmarks/score_answer.py) ---
+==================================================
+Resultado da Avaliação: ACERTOU (1.0)
+Caminho correto: True (src/http/client_config.py)
+Linha correta   : True (4)
+Valor correto   : True (REQUEST_TIMEOUT_S = 30)
+Escopo correto  : True
+==================================================
+
+--- [7] Checagem de Links Internos (tools/check_links.py) ---
+Checando links internos em: E:\Projetos\antigravity-token-overdrive
+Todos os links internos foram verificados com sucesso (0 erros)!
+
+--- [8] Checagem de Conformidade Estática do index.html (tools/check_static.py) ---
+Verificando conformidade estática em: E:\Projetos\antigravity-token-overdrive\index.html
+SUCESSO: index.html está em conformidade (nenhum recurso externo http(s) em scripts/estilos/imagens).
+

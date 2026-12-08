@@ -1,0 +1,31 @@
+[GEMINI.md]
+# Equipe dos Seis — Hamburgueria Antigravity
+# Modelo Principal (Chef): decisões de arquitetura e validação final
+# Modelo Leve (Ajudante Invisível): leitura, busca, checagem e comandos
+file: public/celular.html
+file: src/api.js
+file: db/schema.sql
+file: public/cozinha.html
+file: public/balcao.html
+file: tests/e2e.test.js
+rule: Garçom (cardápio mobile): leitura de preços e combos delegada ao ajudante leve.
+rule: Caixa (API de pedidos): validação e despacho de endpoints com checagem rápida.
+rule: Arquivista (SQLite): migrações e persistência com histórico isolado.
+rule: Chapeiro (tela cozinha): estado dos pedidos na chapa com renderização leve.
+rule: Locutor (painel balcão): chamada de senhas sonoras e visuais sem polling pesado.
+rule: Fiscal (testes e rush): 20 pedidos simultâneos e deduplicação validados em lote.
+rule: O Chef nunca descasca batata — busca e leitura sempre com flash-lite.
+
+[mcp_config.json]
+{
+  "mcpServers": {
+    "hamburgueria-db": {
+      "command": "sqlite3",
+      "args": ["pedidos.db"]
+    },
+    "fiscal-runner": {
+      "command": "npm",
+      "args": ["run", "rush"]
+    }
+  }
+}

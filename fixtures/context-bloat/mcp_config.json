@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "fake-database": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/fakedb"],
+      "env": {
+        "DB_PASSWORD": "sk-FAKE-postgres-secret-token-987654"
+      }
+    },
+    "fake-search": {
+      "command": "node",
+      "args": ["./tools/search-mcp.js"],
+      "env": {
+        "SEARCH_API_KEY": "sk-FAKE-search-key-abcdef123456",
+        "AUTH_BEARER": "Bearer sk-FAKE-bearer-secret-777888"
+      }
+    },
+    "fake-filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp/sandbox"]
+    }
+  }
+}

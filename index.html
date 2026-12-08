@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="orbita">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:">
+<title>Antigravity Token Overdrive — Samuca Tutoriais</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/site.css">
+<script defer src="assets/js/models.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-en="Skip to content">Ir ao conteúdo</a>
+<header class="bar"><div class="wrap bar-inner">
+<a class="brand" href="#topo">Samuca Tutoriais <span> / OVERDRIVE</span></a>
+<div class="controls"><label><span data-en="Theme">Tema</span> <select id="theme"><option value="orbita" data-en="Orbit">Órbita</option><option value="esmeralda" data-en="Emerald">Esmeralda</option><option value="carmesim" data-en="Crimson">Carmesim</option></select></label>
+<label><span data-en="Language">Idioma</span> <select id="language"><option value="pt-BR">PT-BR</option><option value="en">EN</option></select></label></div>
+</div></header>
+<main class="wrap" id="conteudo" tabindex="-1">
+<section class="hero" id="topo">
+<p class="eyebrow" data-en="FIELD GUIDE / 6 AGENTS &amp; ZERO WASTE">GUIA DE CAMPO / 6 AGENTES E ZERO DESPERDÍCIO</p>
+<h1 data-en="My Antigravity Pro quota used to run out in 2 hours. Today I code for 5.">Minha cota do Antigravity acabava em menos de 2 horas. Hoje eu programo por 5.</h1>
+<p class="lede" data-en="6 AI agents from Google Antigravity swarm build a burger shop before the Pro quota expires. The secret? Stop paying the head chef to peel potatoes.">6 agentes de IA do /swarm do Google Antigravity constroem uma hamburgueria completa antes da cota Pro acabar. O segredo? Eu parei de pagar o Chef pra descascar batata.</p>
+<div class="controls"><a class="button primary" href="#corrida" data-en="Open the 6-agent challenge">Abrir o desafio dos 6 agentes</a><a class="button" href="https://tutoria.br5.com.br/vero-hub/lista?origem=gh-simulador" target="_blank" rel="noopener" data-en="Join waitlist">Lista de espera Vero Hub</a><a class="button" href="#fatos" data-en="Read technical facts">Ver fatos técnicos</a></div>
+</section>
+<nav aria-label="Labs" class="jump"><a href="#corrida" data-en="01 Race">01 Corrida</a><a href="#planner">02 Planner</a><a href="#subagentes" data-en="03 Subagents">03 Subagentes</a><a href="#desafio" data-en="04 Challenge">04 Desafio</a><a href="#auditor" data-en="05 Auditor">05 Auditor</a></nav>
+
+<section class="panel" id="corrida" aria-labelledby="race-title">
+<div class="heading"><p class="eyebrow">LAB 01 / DESAFIO DO VÍDEO</p><span class="badge" data-en="SIMULATION">SIMULAÇÃO</span></div>
+<h2 id="race-title" tabindex="-1" data-en="6 Agents build a burger shop">6 Agentes constroem uma hamburgueria</h2>
+<p data-en="The 6 swarm agents deliver the mobile menu, orders API, SQLite database, kitchen screen, counter display and tests. Compare paying the Chef for everything vs. letting the invisible helper do the heavy lifting.">Os 6 agentes do swarm entregam cardápio no celular, API de pedidos, banco SQLite, tela da cozinha, painel do balcão e testes do fiscal. Compare o Chef fazendo tudo sozinho contra a divisão com o Ajudante invisível.</p>
+
+<div class="split">
+<article class="card">
+<p class="eyebrow" data-en="THE 6 DELIVERABLES &amp; ROLES">AS 6 ENTREGAS &amp; PERSONAGENS</p>
+<ul class="burger-roles-list">
+<li><strong>Garçom</strong>: Cardápio no celular (<code>public/celular.html</code> + <code>public/celular.js</code>)</li>
+<li><strong>Caixa</strong>: API de pedidos e cálculo (<code>src/api.js</code> + <code>src/server.js</code>)</li>
+<li><strong>Arquivista</strong>: Banco SQLite e histórico (<code>src/db.js</code> + <code>db/schema.sql</code>)</li>
+<li><strong>Chapeiro</strong>: Tela da cozinha ao vivo (<code>public/cozinha.html</code> + <code>public/cozinha.js</code>)</li>
+<li><strong>Locutor</strong>: Painel do balcão e senhas (<code>public/balcao.html</code> + <code>public/balcao.js</code>)</li>
+<li><strong>Fiscal</strong>: Testes, deduplicação e hora do rush (<code>tests/e2e.test.js</code> + <code>npm run rush</code>)</li>
+<li class="round2" data-en="Round 2 (rematch): courier → public/motoboy.html + public/motoboy.js; delivery with states em_entrega → entregue"><strong>Rodada 2 (revanche)</strong>: motoboy → <code>public/motoboy.html</code> + <code>public/motoboy.js</code>; entrega com estados <code>em_entrega</code> → <code>entregue</code></li>
+</ul>
+</article>
+<article class="card">
+<p class="eyebrow" data-en="THE METAPHOR: CHEF × INVISIBLE HELPER">A METÁFORA: CHEF × AJUDANTE INVISÍVEL</p>
+<p><strong>O Chef (Modelo Principal / Pro)</strong>: Caro, estratégico e brilhante. Só entra para aprovar decisões de arquitetura e validar a entrega final.</p>
+<p><strong>O Ajudante Invisível (Modelo Leve / flash-lite)</strong>: Rápido, econômico e incansável. Lê arquivos, busca com grep, roda comandos de teste e faz a triagem pesada.</p>
+<p class="note" data-en="“I was paying a Michelin-star chef to peel potatoes. Once the helper peeled them, the chef finished 6 dishes without breaking a sweat.”"><em>“Eu tava pagando chef cinco estrelas pra descascar batata. Quando botei o ajudante leve pra descascar, o chef montou a hamburgueria inteira sem estourar a cota.”</em></p>
+</article>
+</div>
+
+<div class="controls"><button class="primary" id="race-play" data-en="Play">Reproduzir</button><button id="race-pause" data-en="Pause">Pausar</button><button id="race-reset" data-en="Reset">Reiniciar</button><button id="race-storm" aria-pressed="false" data-en="429 storm">Tempestade de 429</button></div>
+<p id="race-meta" class="mono" role="status"></p>
+<div class="split">
+<article class="card"><p class="eyebrow" data-en="ROUTE A · CHEF DOES EVERYTHING">ROTA A · CHEF FAZ TUDO</p><h3 data-en="Main model reads &amp; builds all 6 parts">Modelo principal lê e constrói tudo</h3><div id="race-a"></div></article>
+<article class="card"><p class="eyebrow" data-en="ROUTE B · CHEF + INVISIBLE HELPER">ROTA B · CHEF + AJUDANTE INVISÍVEL</p><h3 data-en="Invisible helper triages + Chef decides">Ajudante invisível tria + Chef decide</h3><div id="race-b"></div></article>
+</div>
+<p class="note" data-en="The normal run finishes all 6 deliverables. In Route A, the Pro quota is drained by repetitive reads. In Route B, quota usage drops by over 60%, allowing 5+ hours of uninterrupted coding.">No cenário normal, todas as 6 entregas são concluídas. Na Rota A, a cota Pro é drenada em menos de 2 horas pela leitura redundante de arquivos. Na Rota B, o consumo cai mais de 60%, garantindo 5+ horas de programação contínua.</p>
+</section>
+
+<section class="panel" id="planner" aria-labelledby="plan-title">
+<div class="heading"><p class="eyebrow">LAB 02 / BUDGET</p><span class="badge" data-en="SIMULATION">SIMULAÇÃO</span></div>
+<h2 id="plan-title">Quota Budget Planner</h2>
+<p data-en="Estimate daily usage before sending tasks to the main model.">Estime o consumo diário antes de enviar tarefas ao modelo principal.</p>
+
+<div class="card setup-callout">
+<p class="eyebrow" data-en="AUTHOR’S REAL BENCHMARK (SAMUEL)">RELATO REAL DO AUTOR (SAMUEL)</p>
+<p data-en="Samuel was running out of Pro quota in under 2 hours. With helper triage, he now codes for 5 continuous hours keeping quota below 70%. Over 50 developer peers have replicated this setup.">Samuel esgotava a cota Pro em menos de 2 horas. Ao delegar leituras e buscas para o ajudante invisível, hoje programa 5 horas seguidas mantendo a cota abaixo de 70%. Cerca de 50 colegas desenvolvedores repetiram o teste com sucesso.</p>
+</div>
+
+<form id="plan-form">
+<div class="fields">
+<label><span data-en="Budget (main-model calls/day)">Orçamento (chamadas ao principal/dia)</span><input id="budget" type="number" min="1" max="10000" value="24" required></label>
+<label><span data-en="Work window (hours/day)">Janela (horas/dia)</span><input id="hours" type="number" min="1" max="24" value="8" required></label>
+<label><span data-en="Task volume (tasks/day)">Volume (tarefas/dia)</span><input id="tasks" type="number" min="1" max="1000" value="18" required></label>
+<label><span data-en="Workers (1–6)">Workers (1–6)</span><input id="workers" type="number" min="1" max="6" value="3" required></label>
+</div>
+<p class="note" data-en="Assumptions: reading everything costs 2 main-model calls per task. Triage costs 15 minutes per task per worker; tasks that cannot be triaged use 2 main-model calls, and triaged tasks use 1.">Premissas: ler tudo custa 2 chamadas ao principal por tarefa. A triagem leva 15 minutos por tarefa por worker; tarefas não triadas usam 2 chamadas ao principal, e tarefas triadas usam 1.</p>
+<output id="plan-result" class="readout" for="budget hours tasks workers"></output>
+<div class="controls"><button class="primary" type="submit" id="setup" data-en="My Setup">Meu Setup</button><button type="button" id="gemini" data-en="Download GEMINI.md">Baixar GEMINI.md</button><button type="button" id="ignore" data-en="Download .geminiignore">Baixar .geminiignore</button></div>
+</form>
+<p class="note" data-en="If your browser strips the leading dot when saving the ignore file, rename it to .geminiignore before use.">Se o navegador remover o ponto inicial ao salvar o arquivo de exclusões, renomeie-o para .geminiignore antes de usar.</p>
+<div id="setup-link" hidden class="setup-permalink-box">
+<p class="eyebrow" data-en="YOUR CUSTOM SETUP (VISITOR)">SEU CENÁRIO CUSTOMIZADO (VISITANTE)</p>
+<p data-en="This permalink stores your chosen parameters (workers, routes and assumptions), distinct from Samuel’s default reference benchmark.">Este permalink guarda seus parâmetros escolhidos (workers, rotas e premissas), separado do relato de referência do Samuel.</p>
+<label><span data-en="Permalink (copy this URL)">Permalink do seu setup (copie este endereço)</span><input id="permalink" readonly type="url" spellcheck="false"></label><button type="button" class="primary" id="copy-permalink" data-en="Copy link">Copiar link</button><a id="open-permalink" class="button" data-en="Open saved setup">Abrir setup salvo</a><p id="setup-msg" class="mono readout-msg" role="status"></p>
+</div>
+</section>
+
+<section class="panel" id="subagentes" aria-labelledby="agents-title">
+<div class="heading"><p class="eyebrow">LAB 03 / TERMINAL &amp; ROLES</p><span class="badge" data-en="SIMULATION">SIMULAÇÃO</span></div>
+<h2 id="agents-title" data-en="Subagent lab — The 6 pieces">Laboratório de subagentes — As 6 peças</h2>
+<p data-en="For each piece of the burger shop, choose who reads/searches, who implements and who reviews (Chef vs. Invisible Helper). Then inspect the terminal execution and export clean rules.">Para cada uma das 6 peças da hamburgueria, escolha quem lê/busca, quem implementa e quem revisa (Chef ou Ajudante invisível). Em seguida, inspecione a execução no terminal e baixe os arquivos de instrução.</p>
+
+<div class="matrix-table-wrap">
+<table class="matrix-table" id="roles-matrix">
+<thead>
+<tr>
+<th data-en="Piece / Role">Peça / Papel</th>
+<th data-en="Reads &amp; Searches">Quem lê / busca</th>
+<th data-en="Implements">Quem implementa</th>
+<th data-en="Reviews">Quem revisa</th>
+</tr>
+</thead>
+<tbody>
+<tr data-piece="garcom">
+<td><strong>Garçom</strong> (Cardápio mobile)</td>
+<td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
+</tr>
+<tr data-piece="caixa">
+<td><strong>Caixa</strong> (API de pedidos)</td>
+<td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
+</tr>
+<tr data-piece="arquivista">
+<td><strong>Arquivista</strong> (SQLite &amp; schema)</td>
+<td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
+</tr>
+<tr data-piece="chapeiro">
+<td><strong>Chapeiro</strong> (Tela da cozinha)</td>
+<td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
+</tr>
+<tr data-piece="locutor">
+<td><strong>Locutor</strong> (Painel do balcão)</td>
+<td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
+</tr>
+<tr data-piece="fiscal">
+<td><strong>Fiscal</strong> (Testes &amp; rush 20)</td>
+<td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
+<td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="controls subagent-export-controls">
+<button class="primary" id="btn-copy-gemini" data-en="Copy GEMINI.md">Copiar GEMINI.md</button>
+<button id="btn-download-gemini" data-en="Download GEMINI.md">Baixar GEMINI.md</button>
+<button class="primary" id="btn-copy-claude" data-en="Copy CLAUDE.md">Copiar CLAUDE.md</button>
+<button id="btn-download-claude" data-en="Download CLAUDE.md">Baixar CLAUDE.md</button>
+<button id="btn-download-ignore-sub" data-en="Download .geminiignore">Baixar .geminiignore</button>
+</div>
+<p id="subagent-msg" class="mono readout-msg" role="status"></p>
+
+<p class="eyebrow" data-en="SIMULATED AGENT EXECUTION">EXECUÇÃO SIMULADA DOS AGENTES</p>
+<div class="controls"><button id="task-garcom" data-en="Waiter (Mobile menu)">Garçom (Cardápio)</button><button id="task-caixa" data-en="Cashier (Orders API)">Caixa (API)</button><button id="task-arquivista" data-en="Archivist (SQLite)">Arquivista (SQLite)</button><button id="task-chapeiro" data-en="Grill Cook (Kitchen screen)">Chapeiro (Cozinha)</button><button id="task-locutor" data-en="Announcer (Counter)">Locutor (Balcão)</button><button id="task-fiscal" data-en="Inspector (Rush 20)">Fiscal (Rush 20)</button></div>
+<pre id="terminal" tabindex="0" role="status" aria-atomic="true" data-en="Select a burger deliverable to view the simulated terminal output.">Selecione uma entrega da hamburgueria para visualizar a saída simulada no terminal.</pre>
+<div class="diagrams">
+<figure><img src="assets/sims/segunda-opiniao.svg" alt="Uma proposta recebe uma revisão independente antes da decisão." data-alt-en="A proposal gets an independent review before the decision."><figcaption data-en="Second opinion">Segunda opinião</figcaption></figure>
+<figure><img src="assets/sims/contexto-isolado.svg" alt="Cada tarefa recebe só o contexto necessário para seu trabalho." data-alt-en="Each task receives only the context it needs."><figcaption data-en="Isolated context">Contexto isolado</figcaption></figure>
+<figure><img src="assets/sims/paralelismo.svg" alt="Tarefas independentes rodam lado a lado; os resultados se reúnem no fim." data-alt-en="Independent tasks run side by side; their results join at the end."><figcaption data-en="Parallelism">Paralelismo</figcaption></figure>
+<figure><img src="assets/sims/roteamento.svg" alt="O objetivo da tarefa determina qual rota a recebe." data-alt-en="The goal of the task determines which route gets it."><figcaption data-en="Routing">Roteamento</figcaption></figure>
+</div>
+</section>
+
+<section class="panel" id="desafio" aria-labelledby="game-title">
+<div class="heading"><p class="eyebrow">LAB 04 / GAME</p><span class="badge" data-en="SIMULATION">SIMULAÇÃO</span></div>
+<h2 id="game-title" data-en="429 Challenge — Burger rush">Desafio 429 — Hora do Rush na Hamburgueria</h2>
+<p data-en="You have 8 simulated hours to deliver the 6 burger tasks without a 429 quota exhaustion. Waiting restores 2 quota units but costs an hour. Delegating heavy reads to the helper saves quota for critical architectural decisions.">Você tem 8 horas simuladas para entregar as 6 tarefas da hamburgueria sem estourar a cota (429). Esperar recupera 2 unidades mas custa 1 hora. Delegar buscas ao ajudante preserva cota para o Chef nas decisões de arquitetura.</p>
+<div class="readout" id="game-state" role="status" aria-atomic="true"></div>
+<div id="game-queue"></div>
+<div class="controls" id="game-actions"><button id="route-main" data-en="Chef (Main) · 45 min · 3 quota">Chef (Principal) · 45 min · 3 de cota</button><button id="route-fast" data-en="Helper triage · 25 min · 1 quota">Triagem do ajudante · 25 min · 1 de cota</button><button id="route-review" data-en="Second opinion · 60 min · 2 quota">Segunda opinião · 60 min · 2 de cota</button><button id="route-wait" data-en="Wait · 60 min · +2 quota">Esperar · 60 min · +2 de cota</button></div>
+<div class="controls"><button id="game-reset" data-en="Restart with this seed">Reiniciar com esta semente</button><a id="seed-link" class="button" data-en="Link to this seed">Link desta semente</a><button id="game-card" disabled data-en="Download result (PNG)">Baixar resultado (PNG)</button></div>
+</section>
+
+<section class="panel" id="auditor" aria-labelledby="audit-title">
+<div class="heading"><p class="eyebrow">LAB 05 / LOCAL</p><span class="badge" data-en="LOCAL · NO UPLOAD">LOCAL · SEM ENVIO</span></div>
+<h2 id="audit-title" data-en="Configuration auditor">Auditor de configuração</h2>
+<p data-en="This tool reads the pasted text in memory. It does not send or save it. Never paste real secrets. A configured file is not proof that it was sent to the model.">A análise lê o texto colado em memória. Não envia nem salva. Não cole segredos reais. Um arquivo configurado não prova que foi enviado ao modelo.</p>
+<p class="note" id="audit-format" data-en="Accepted format: [GEMINI.md] then [mcp_config.json], with valid JSON containing an mcpServers object. Declare files as “file: relative/path” and rules as “rule: text”. Line and byte counts refer to your pasted text, not the referenced files.">Formato: [GEMINI.md] seguido de [mcp_config.json], com JSON válido contendo um objeto mcpServers. Declare arquivos como “file: caminho/relativo” e regras como “rule: texto”. Linhas e bytes contam o texto colado, não o conteúdo dos arquivos referenciados.</p>
+<label for="audit-text" data-en="Synthetic 6-agent configuration example">Exemplo sintético da equipe dos seis agentes</label>
+<textarea id="audit-text" rows="14" aria-describedby="audit-format" autocomplete="off" autocapitalize="off" spellcheck="false">[GEMINI.md]
+# Equipe dos Seis — Hamburgueria Antigravity
+# Modelo Principal (Chef): decisões de arquitetura e validação final
+# Modelo Leve (Ajudante Invisível): leitura, busca, checagem e comandos
+file: public/celular.html
+file: src/api.js
+file: db/schema.sql
+file: public/cozinha.html
+file: public/balcao.html
+file: tests/e2e.test.js
+rule: Garçom (cardápio mobile): leitura de preços e combos delegada ao ajudante leve.
+rule: Caixa (API de pedidos): validação e despacho de endpoints com checagem rápida.
+rule: Arquivista (SQLite): migrações e persistência com histórico isolado.
+rule: Chapeiro (tela cozinha): estado dos pedidos na chapa com renderização leve.
+rule: Locutor (painel balcão): chamada de senhas sonoras e visuais sem polling pesado.
+rule: Fiscal (testes e rush): 20 pedidos simultâneos e deduplicação validados em lote.
+rule: O Chef nunca descasca batata — busca e leitura sempre com flash-lite.
+
+[mcp_config.json]
+{
+  "mcpServers": {
+    "hamburgueria-db": {
+      "command": "sqlite3",
+      "args": ["pedidos.db"]
+    },
+    "fiscal-runner": {
+      "command": "npm",
+      "args": ["run", "rush"]
+    }
+  }
+}</textarea>
+<div class="controls"><button class="primary" id="audit-run" data-en="Analyze in memory">Analisar em memória</button><button id="audit-clear" data-en="Clear">Limpar</button></div>
+<div id="audit-result" class="readout" role="status"></div>
+</section>
+
+<section class="panel facts" id="fatos" aria-labelledby="facts-title">
+<p class="eyebrow" data-en="REFERENCE / NOT A SIMULATION">REFERÊNCIA / NÃO É SIMULAÇÃO</p>
+<h2 id="facts-title" data-en="What the Vero Hub actually does">O que o Vero Hub faz de fato</h2>
+<ul>
+<li data-en="The default proxy has a 32 MiB buffer. The 100 MiB limits apply to incoming request bodies on the Anthropic and Responses gateways.">O proxy padrão tem buffer de 32 MiB. Os limites de 100 MiB são de entrada nos gateways Anthropic e Responses.</li>
+<li data-en="The default preventive threshold is 85% and can be configured.">O limiar preventivo padrão é 85% e pode ser configurado.</li>
+<li data-en="The Hub retries with an identical body before it starts responding to the client. If every route fails, the client can get a final 429.">O Hub faz nova tentativa com corpo idêntico antes de começar a resposta ao cliente. Se todas as rotas falharem, o cliente pode receber um 429 final.</li>
+<li data-en="In basic mode (no license, trial ended) the request stays on the active account: no proactive switch and no rotation, so the 429 reaches the client. With the license or trial, the Hub can switch accounts. Source: internal/proxy/failover.go (Vero Hub, commit 07c4d12).">No modo básico (sem licença e com o teste encerrado), o pedido fica na conta ativa: sem troca preventiva e sem rotação, então o 429 chega ao cliente. Com licença ou no período de teste, o Hub pode trocar de conta. Fonte: internal/proxy/failover.go (Vero Hub, commit 07c4d12).</li>
+<li data-en="Chat Bridge offers nine drivers.">O Chat Bridge oferece nove drivers.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap"><strong>Samuca Tutoriais</strong><p data-en="Independent educational project, not affiliated with Google. Related product: Vero Hub.">Projeto educativo independente, sem afiliação ao Google. Produto relacionado: Vero Hub.</p></footer>
+</body>
+</html>

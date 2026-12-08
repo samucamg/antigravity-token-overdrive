@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="190" viewBox="0 0 284 190" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Paralelismo</title><desc id="descricao">Busca e teste independentes rodam lado a lado antes de a decisão reunir resultados.</desc>
+<rect width="284" height="190" rx="10" fill="#121a32"/>
+<g fill="#f1f3ff" font-family="system-ui,sans-serif" font-weight="650">
+<text x="16" y="33" font-size="17">Paralelismo</text>
+<path d="M54 100V113H142V128 M230 100V113H142" fill="none" stroke="#aebcff" stroke-width="2"/>
+<g><rect x="16" y="58" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="54" y="84" font-size="12" text-anchor="middle">Busca</text></g><g><rect x="192" y="58" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="230" y="84" font-size="12" text-anchor="middle">Teste</text></g><g><rect x="104" y="129" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="142" y="155" font-size="12" text-anchor="middle">Junção</text></g>
+</g></svg>

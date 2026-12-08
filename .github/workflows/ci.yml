@@ -1,0 +1,109 @@
+name: CI e Validação Estática
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validar Sintaxe JSON e YAML
+        run: |
+          python -c '
+          import json, glob, sys
+          files = glob.glob("**/*.json", recursive=True)
+          for f in files:
+              try:
+                  with open(f, "r", encoding="utf-8") as fp:
+                      json.load(fp)
+              except Exception as e:
+                  print(f"Erro no JSON {f}: {e}")
+                  sys.exit(1)
+          print(f"Todos os {len(files)} arquivos JSON sao validos!")
+          '
+          python -c '
+          import glob, sys
+          import yaml
+          files = glob.glob("**/*.yml", recursive=True) + glob.glob("**/*.yaml", recursive=True)
+          for f in files:
+              try:
+                  with open(f, "r", encoding="utf-8") as fp:
+                      yaml.safe_load(fp)
+              except Exception as e:
+                  print(f"Erro no YAML {f}: {e}")
+                  sys.exit(1)
+          print(f"Todos os {len(files)} arquivos YAML sao validos!")
+          '
+
+      - name: Checar Links Internos
+        run: python tools/check_links.py .
+
+      - name: Checar Conformidade Estática do index.html
+        run: python tools/check_static.py .
+
+      - name: Rodar Testes de Timeout da Fixture
+        run: python -m unittest discover -s fixtures/demo-project/tests -p "test_*.py"
+
+      - name: Rodar Simulação Determinística de Tokens
+        run: python benchmarks/run_token_simulation.py --seed 42 --pairs 5 --output benchmarks/sample_runs.csv
+
+      - name: Testar e Comparar CLIs (Python vs PowerShell)
+        run: |
+          python tools/audit_context_bloat.py fixtures/context-bloat --json > py_out.json
+          pwsh tools/audit_context_bloat.ps1 -Target fixtures/context-bloat -AsJson > ps_out.json
+          python tools/compare_cli.py py_out.json ps_out.json
+
+      - name: Testar Avaliador de Respostas (score_answer.py)
+        run: |
+          python -c '
+          import json
+          cand = {
+            "path": "src/http/client_config.py",
+            "line": 4,
+            "value": "REQUEST_TIMEOUT_S = 30",
+            "scope": "client"
+          }
+          with open("candidate.json", "w", encoding="utf-8") as f:
+              json.dump(cand, f)
+          '
+          python benchmarks/score_answer.py --candidate candidate.json
+
+  deploy-pages:
+    needs: validate
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload de artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy para GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

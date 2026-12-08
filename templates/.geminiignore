@@ -1,0 +1,28 @@
+# .geminiignore — Exclusões da Hamburgueria e Projeto Antigravity
+
+# Dependências e caches pesados
+node_modules/
+.venv/
+env/
+__pycache__/
+*.pyc
+dist/
+build/
+coverage/
+.cache/
+*.log
+*.tmp
+tmp/
+.git/
+package-lock.json
+pnpm-lock.yaml
+
+# Bancos de dados locais e dados efêmeros
+*.sqlite
+*.sqlite3
+*.db
+pedidos.db
+
+# Arquivos de ambiente
+.env
+.env.*

@@ -1,0 +1,71 @@
+name: Compartilhe seu Benchmark
+description: Envie dados experimentais comparando Execução Direta vs Triagem Delegada.
+title: "[Benchmark]: "
+labels: ["benchmark", "community-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por compartilhar suas medições! Antes de preencher, certifique-se de que os testes seguiram as diretrizes de [METHODOLOGY.md](benchmarks/METHODOLOGY.md) (ordem alternada, mesmo commit, critérios objetivos e medição real de tokens).
+
+  - type: input
+    id: version_env
+    attributes:
+      label: Versão dos Modelos e Ambiente
+      description: Informe os modelos exatos utilizados (ex: Claude 3.5 Sonnet v2, Gemini 1.5 Pro 002, gpt-4o-2024-08-06) e ambiente (SO, CLI).
+      placeholder: "Principal: claude-3-5-sonnet-20241022 | Triagem: gemini-1.5-flash-8b | OS: Linux Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: input
+    id: task_description
+    attributes:
+      label: Tarefa Avaliada
+      description: Qual tarefa foi executada pelos modelos?
+      placeholder: "Localizar timeout do cliente HTTP no repositório demo-project"
+    validations:
+      required: true
+
+  - type: input
+    id: sample_size
+    attributes:
+      label: Tamanho da Amostra (n)
+      description: Quantas repetições foram feitas para cada modo? (Mínimo recomendado: 10 repetições por modo).
+      placeholder: "n = 15 repetições para cada modalidade"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: primary_metric
+    attributes:
+      label: Métrica Principal Analisada
+      description: Selecione a grandeza medida diretamente.
+      options:
+        - "Tokens de Entrada (Input Tokens)"
+        - "Tokens de Saída (Output Tokens)"
+        - "Latência Total (ms)"
+        - "Chamadas ao Modelo Principal (API calls)"
+        - "Custo Financeiro Estimado (USD)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: aggregate_results
+    attributes:
+      label: Resultado Agregado (Mediana e Dispersão)
+      description: Apresente os dados com mediana e dispersão (IQR ou desvio padrão).
+      placeholder: |
+        - Modo Direto: Mediana de Tokens = 14.800 (P25: 14.100, P75: 15.600) | Acurácia: 100%
+        - Modo Delegado: Mediana de Tokens = 2.850 (P25: 2.700, P75: 3.050) | Acurácia: 100%
+        - Economia Observada nos Tokens de Entrada: ~80.7% (base: 14.800)
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_or_reproducibility
+    attributes:
+      label: Logs e Reprodutibilidade
+      description: Inclua links para commits, gists com logs de requisições ou trechos do CSV.
+      placeholder: "CSV das rodadas anexado ou link do gist com telemetria da API."
+    validations:
+      required: false
