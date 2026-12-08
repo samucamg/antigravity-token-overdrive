@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Audita o inchaço de contexto em um diretório de projeto (PowerShell Core / Windows PowerShell).
 .DESCRIPTION
@@ -96,7 +96,7 @@ $TotalBytes = 0
 $DeclaredConfigFiles = [System.Collections.Generic.List[PSCustomObject]]::new()
 $McpServersDeclared = [ordered]@{}
 
-$AllFiles = Get-ChildItem -Path $ResolvedPath -Recurse -File
+$AllFiles = Get-ChildItem -Path $ResolvedPath -Recurse -File -Force
 
 foreach ($file in $AllFiles) {
     $TotalFiles++
