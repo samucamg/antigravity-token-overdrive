@@ -1,8 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="284" height="190" viewBox="0 0 284 190" role="img" aria-labelledby="titulo descricao">
-<title id="titulo">Roteamento</title><desc id="descricao">A natureza da tarefa determina se a triagem ou a decisão será a rota escolhida.</desc>
-<rect width="284" height="190" rx="10" fill="#121a32"/>
-<g fill="#f1f3ff" font-family="system-ui,sans-serif" font-weight="650">
-<text x="16" y="33" font-size="17">Roteamento</text>
-<path d="M142 101V113H54V129 M142 113H230V129" fill="none" stroke="#aebcff" stroke-width="2"/>
-<g><rect x="104" y="58" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="142" y="84" font-size="12" text-anchor="middle">Tarefa</text></g><g><rect x="16" y="129" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="54" y="155" font-size="12" text-anchor="middle">Triagem</text></g><g><rect x="192" y="129" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="230" y="155" font-size="12" text-anchor="middle">Decisão</text></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Roteamento: Placar Real</title>
+  <desc id="descricao">Chef 3 x 22 Ajudante Escondido - separando tarefa mecânica de arquitetura.</desc>
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(220px); } }
+    .window-btn-close { fill: #ff6b75; }
+    .window-btn-min { fill: #ffc05c; }
+    .window-btn-max { fill: #51dca3; }
+    .card { fill: #0f172a; stroke: #394459; stroke-width: 1.5; rx: 10px; }
+    .card-accent { fill: #111e38; stroke: #68e8f4; stroke-width: 1.5; rx: 10px; animation: float 4s ease-in-out infinite; }
+    .text-title { font-family: Arial, sans-serif; font-weight: 700; fill: #f1f3ff; font-size: 15px; }
+    .text-sub { font-family: ui-monospace, Consolas, monospace; font-size: 11px; fill: #bac0ff; }
+    .text-metric { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 13px; fill: #8ceabb; }
+    .text-warning { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 12px; fill: #fddd80; }
+    .connector { stroke: #394459; stroke-width: 2; fill: none; stroke-dasharray: 4 2; }
+    .connector-active { stroke: #68e8f4; stroke-width: 2; fill: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .card-accent, * { animation: none !important; }
+    }
+  </style>
+
+  <!-- macOS Window Frame -->
+  <rect width="600" height="340" rx="12" fill="#060912" stroke="#394459" stroke-width="1.5"/>
+  <circle cx="24" cy="20" r="6" class="window-btn-close"/>
+  <circle cx="44" cy="20" r="6" class="window-btn-min"/>
+  <circle cx="64" cy="20" r="6" class="window-btn-max"/>
+  <text x="300" y="24" font-family="Arial, sans-serif" font-size="12" fill="#8a99ad" text-anchor="middle" font-weight="600">Placar Real: Chef 3 × 22 Ajudante Escondido</text>
+
+  <!-- Central Hub / Orchestrator -->
+  <rect x="210" y="55" width="180" height="60" class="card-accent"/>
+  <text x="300" y="78" class="text-title" text-anchor="middle">Orquestrador Central</text>
+  <text x="300" y="96" class="text-sub" text-anchor="middle">Roteador Inteligente</text>
+
+  <!-- Left: Chef Pro (Pelé / Tostão) -->
+  <g transform="translate(30, 145)">
+    <rect width="250" height="165" class="card"/>
+    <text x="18" y="28" class="text-title" fill="#68e8f4">Chef Pro (Pelé / Tostão)</text>
+    <text x="18" y="50" class="text-sub">Arquitetura &amp; Decisão Crítica</text>
+    <line x1="18" y1="62" x2="232" y2="62" stroke="#394459" stroke-width="1"/>
+    
+    <text x="18" y="86" font-family="Arial, sans-serif" font-size="12" fill="#f1f3ff">3 Chamadas de Decisão</text>
+    <text x="18" y="108" class="text-metric">Precisão: 91% → 85% otimizado</text>
+    <text x="18" y="132" class="text-warning">Foco: Zero desperdício braçal</text>
+  </g>
+
+  <!-- Right: Cafu (Flash-lite / Ajudante Escondido) -->
+  <g transform="translate(320, 145)">
+    <rect width="250" height="165" class="card"/>
+    <text x="18" y="28" class="text-title" fill="#8ceabb">Cafu (Ajudante Escondido)</text>
+    <text x="18" y="50" class="text-sub">Flash-lite / Mecânico / Rápido</text>
+    <line x1="18" y1="62" x2="232" y2="62" stroke="#394459" stroke-width="1"/>
+    
+    <text x="18" y="86" font-family="Arial, sans-serif" font-size="12" fill="#f1f3ff">22 Leituras / Grep / Testes</text>
+    <text x="18" y="108" class="text-metric">Varredura &amp; Execução Massiva</text>
+    <text x="18" y="132" class="text-warning">Separação de Tarefa Mecânica</text>
+  </g>
+
+  <!-- Connectors -->
+  <path d="M 270 115 L 155 145" class="connector-active"/>
+  <path d="M 330 115 L 445 145" class="connector"/>
+</svg>

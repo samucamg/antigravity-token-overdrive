@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozinha ao Vivo — Hamburgueria</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-elevated: #1b2130;
+      --border: #273044;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --recebido: #38bdf8;
+      --recebido-bg: rgba(56, 189, 248, 0.14);
+      --recebido-btn: #0284c7;
+      --recebido-btn-hover: #0369a1;
+      --preparando: #f59e0b;
+      --preparando-bg: rgba(245, 158, 11, 0.14);
+      --pronto: #22c55e;
+      --pronto-bg: rgba(34, 197, 94, 0.15);
+      --pronto-btn: #16a34a;
+      --pronto-btn-hover: #15803d;
+      --obs-bg: #facc15;
+      --obs-border: #f97316;
+      --obs-text: #0b0d12;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(20, 24, 33, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .counters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .counter-dot.recebido { background: var(--recebido); }
+    .counter-dot.preparando { background: var(--preparando); }
+    .counter-dot.pronto { background: var(--pronto); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sse-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .sse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .sse-pill.online {
+      color: #bbf7d0;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .sse-pill.online .sse-dot {
+      background: var(--pronto);
+      box-shadow: 0 0 8px var(--pronto);
+    }
+
+    .sse-pill.reconnecting {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .sse-pill.reconnecting .sse-dot {
+      background: var(--preparando);
+    }
+
+    .btn-sound {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-sound:hover {
+      background: #242c3f;
+      border-color: #3b4764;
+    }
+
+    .btn-sound.active {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+    }
+
+    .btn-sound svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Error Toast */
+    .error-banner {
+      display: none;
+      margin: 12px 20px 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    .error-close {
+      background: transparent;
+      border: 1px solid rgba(254, 202, 202, 0.4);
+      color: #fecaca;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main KDS Board */
+    .board {
+      flex: 1;
+      padding: 18px 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lane {
+      background: rgba(20, 24, 33, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 300px;
+    }
+
+    .lane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lane-header.recebido {
+      border-bottom-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .lane-header.preparando {
+      border-bottom-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .lane-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .lane-title.recebido { color: var(--recebido); }
+    .lane-title.preparando { color: var(--preparando); }
+
+    .lane-count {
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* Order Card (Comanda) */
+    .card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .card.estado-recebido {
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .card.estado-preparando {
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    .card.is-new {
+      animation: newOrderPulse 1.4s ease-out 2;
+    }
+
+    @keyframes newOrderPulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.8); }
+      70% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 10px;
+      background-color: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-number {
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .state-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .state-badge.recebido {
+      background-color: var(--recebido);
+      color: #082f49;
+    }
+
+    .state-badge.preparando {
+      background-color: var(--preparando);
+      color: #1c1002;
+    }
+
+    .order-time {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .item-qty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+    }
+
+    .item-name {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* High-Contrast Observation Highlight */
+    .obs-alert {
+      background-color: var(--obs-bg);
+      color: var(--obs-text);
+      border-left: 7px solid var(--obs-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.2);
+      word-break: break-word;
+    }
+
+    .obs-label {
+      display: inline-block;
+      background-color: var(--obs-text);
+      color: var(--obs-bg);
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      vertical-align: middle;
+    }
+
+    .card-actions {
+      padding: 0 16px 16px;
+    }
+
+    .action-btn {
+      width: 100%;
+      min-height: 58px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .action-btn.to-preparando {
+      background-color: var(--recebido-btn);
+    }
+
+    .action-btn.to-preparando:hover:not(:disabled) {
+      background-color: var(--recebido-btn-hover);
+    }
+
+    .action-btn.to-pronto {
+      background-color: var(--pronto-btn);
+    }
+
+    .action-btn.to-pronto:hover:not(:disabled) {
+      background-color: var(--pronto-btn-hover);
+    }
+
+    /* Recent Ready Footer Strip */
+    .ready-strip {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ready-strip-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pronto);
+    }
+
+    .ready-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ready-chip {
+      background: var(--pronto-bg);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ready-empty {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title">Cozinha ao Vivo</h1>
+    </div>
+
+    <div class="counters" aria-label="Resumo de pedidos">
+      <span class="counter-pill">
+        <span class="counter-dot recebido"></span>
+        Recebidos: <strong id="count-recebido">0</strong>
+      </span>
+      <span class="counter-pill">
+        <span class="counter-dot preparando"></span>
+        Preparando: <strong id="count-preparando">0</strong>
+      </span>
+      <span class="counter-pill">
+        <span class="counter-dot pronto"></span>
+        Prontos: <strong id="count-pronto">0</strong>
+      </span>
+    </div>
+
+    <div class="controls">
+      <button id="sound-btn" class="btn-sound" type="button" title="Ativar ou testar alerta sonoro de novos pedidos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="sound-label">Ativar som</span>
+      </button>
+
+      <div id="sse-status" class="sse-pill" role="status" aria-live="polite">
+        <span class="sse-dot"></span>
+        <span id="sse-label">Conectando...</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner" role="alert">
+    <span id="error-text"></span>
+    <button id="error-close" class="error-close" type="button">Fechar</button>
+  </div>
+
+  <main class="board">
+    <section class="lane" aria-labelledby="lane-recebido-title">
+      <div class="lane-header recebido">
+        <h2 id="lane-recebido-title" class="lane-title recebido">Recebidos</h2>
+        <span id="lane-recebido-count" class="lane-count">0</span>
+      </div>
+      <div id="list-recebido" class="cards-grid"></div>
+    </section>
+
+    <section class="lane" aria-labelledby="lane-preparando-title">
+      <div class="lane-header preparando">
+        <h2 id="lane-preparando-title" class="lane-title preparando">Preparando</h2>
+        <span id="lane-preparando-count" class="lane-count">0</span>
+      </div>
+      <div id="list-preparando" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="ready-strip" aria-label="Últimos pedidos prontos">
+    <span class="ready-strip-label">Prontos recentes:</span>
+    <div id="ready-chips" class="ready-chips">
+      <span class="ready-empty">Nenhum pedido finalizado ainda.</span>
+    </div>
+  </footer>
+
+  <script src="/cozinha.js"></script>
+</body>
+</html>

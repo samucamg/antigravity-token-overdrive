@@ -353,11 +353,78 @@
   on('audit-text','input',()=>{auditResult=null;auditRender();});
   addEventListener('pagehide',()=>{$('audit-text').value=$('audit-text').defaultValue;auditResult=null;auditRender();});
 
+  // Lab 06 — Seleção, Revanche 28 Reservas & O VAR das IAs
+  let activeScheme='titulares';
+  function squadRender() {
+    if(!$('squad-result')) return;
+    const club=$('squad-club')?.value||'omniroute';
+    const sim=m.simulateSquad({scheme:activeScheme,club});
+    for(const key of ['titulares','revanche28','selecao_ideal']) {
+      const btn=$(`scheme-${key}`);
+      if(btn) btn.classList.toggle('primary', key===activeScheme);
+    }
+    const bar=$('squad-quota-bar');
+    if(bar) bar.style.width=`${sim.remaining}%`;
+    const lines=[
+      `${tr(sim.scheme.title,sim.scheme.titleEn)} · ${tr('Clube','Club')}: ${tr(sim.club.label,sim.club.labelEn)}`,
+      tr(`Cota inicial: ${sim.scheme.start}% · Gasto simulado: -${sim.cost} pts · Cota restante: ${sim.remaining}%`,
+         `Starting quota: ${sim.scheme.start}% · Simulated spend: -${sim.cost} pts · Remaining quota: ${sim.remaining}%`),
+      tr(sim.scheme.lineup,sim.scheme.lineupEn),
+      tr(sim.scheme.summary,sim.scheme.summaryEn),
+      tr(sim.scheme.lesson,sim.scheme.lessonEn),
+      tr(sim.club.note,sim.club.noteEn)
+    ];
+    if(sim.scheme.bug) lines.push(tr(sim.scheme.bug,sim.scheme.bugEn));
+    paragraphs($('squad-result'),lines);
+    if(sim.scheme.bug && $('squad-result').lastElementChild) {
+      $('squad-result').lastElementChild.classList.add('bug-callout');
+    }
+  }
+  for(const key of ['titulares','revanche28','selecao_ideal']) {
+    on(`scheme-${key}`,'click',()=>{activeScheme=key;squadRender();});
+  }
+  on('squad-club','change',squadRender);
+
+  function varRender() {
+    if(!$('var-terminal')) return;
+    const mode=$('var-mode')?.value||'por_compra';
+    const res=m.simulateVarTap(mode);
+    $('var-terminal').textContent=[
+      `$ [${tr('Teste dos 3 toques < 300ms','3-tap test < 300ms')}] -> ${tr('pedidos criados','orders created')}: ${res.ordersCreated}`,
+      ...res.events,
+      '',
+      tr(res.verdict,res.verdictEn)
+    ].join('\n');
+  }
+  on('var-mode','change',varRender);
+  on('var-tap-btn','click',varRender);
+  on('btn-copy-squad','click',async()=>{
+    const club=$('squad-club')?.value||'omniroute';
+    const sim=m.simulateSquad({scheme:activeScheme,club});
+    const text=[
+      `# GEMINI.md — ${tr(sim.scheme.title,sim.scheme.titleEn)}`,
+      `# ${tr('Clube / Roteamento','Club / Routing')}: ${tr(sim.club.label,sim.club.labelEn)}`,
+      `- ${tr('Escalação','Lineup')}: ${tr(sim.scheme.lineup,sim.scheme.lineupEn)}`,
+      `- ${tr('Regra de Ouro','Golden Rule')}: ${tr('Reserva é pra trabalho braçal grande, não pra cada vírgula.','Use reserves for large mechanical chunks, not every comma.')}`,
+      `- ${tr('Idempotência','Idempotency')}: ${tr('chave_toque gerada por tentativa de compra, nunca por clique.','chave_toque generated per purchase attempt, never per click.')}`
+    ].join('\n');
+    const msg=$('squad-msg');
+    try {
+      await navigator.clipboard.writeText(text);
+      if(msg) msg.textContent=tr('✓ Escalação copiada!','✓ Lineup copied!');
+    } catch {
+      if(msg) msg.textContent=tr('Copie manualmente da seção 03/templates.','Copy manually from section 03/templates.');
+    }
+    setTimeout(()=>{if(msg) msg.textContent='';},4500);
+  });
+  squadRender();
+  varRender();
+
   on('language','change',()=>{
     en=$('language').value==='en';document.documentElement.lang=en?'en':'pt-BR';
     for(const [node,pt] of translations) node.textContent=tr(pt,node.dataset.en);
     for(const [node,pt] of descriptions) node.alt=tr(pt,node.dataset.altEn);
-    raceRender();planRender();terminalRender(false);gameRender();auditRender();
+    raceRender();planRender();terminalRender(false);gameRender();auditRender();squadRender();varRender();
   });
 
   // ?preset=video abre direto no desafio dos 6 agentes

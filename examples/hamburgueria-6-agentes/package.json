@@ -1,0 +1,18 @@
+{
+  "name": "hamburgueria-6-agentes",
+  "version": "1.0.0",
+  "description": "Sistema de pedidos em tempo real para hamburgueria com Express, SQLite e Server-Sent Events.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/e2e.test.js tests/entrega.test.js",
+    "rush": "node -e \"(async()=>{const port=process.env.PORT||4317;const base='http://127.0.0.1:'+port;const menu=['X-Bacon Artesanal','Duplo Smash Cheddar','Frango Crispy','Veggie Grelhado'];const obs=['sem cebola','ponto bem passado','maionese a parte','','sem picles'];const reqs=Array.from({length:20},(_,i)=>fetch(base+'/pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens:[{nome:menu[i%menu.length],qtd:(i%2)+1,obs:obs[i%obs.length]}],chave_toque:'rush-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2)})}).then(async r=>({status:r.status,data:await r.json()})));const res=await Promise.all(reqs);console.log('Rush 20 pedidos:',res.map(r=>'#'+r.data.id+'('+r.status+')').join(', '));})().catch(e=>{console.error(e);process.exit(1);})\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.8.1"
+  }
+}

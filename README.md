@@ -1,101 +1,178 @@
-# Antigravity Token Overdrive — O Desafio dos 6 Agentes
+<div align="center">
 
-> **Minha cota do Antigravity acabava em menos de 2 horas. Hoje eu programo por 5.**
+<a href="https://samucamg.github.io/antigravity-token-overdrive/?preset=video&origem=gh-readme">
+  <img src="assets/brand/hero.webp" alt="Antigravity Token Overdrive — Chef 3 x 22 Ajudante, cota Pro terminando em 73%" width="100%"/>
+</a>
 
-![Antigravity Token Overdrive — O Desafio da Hamburgueria](assets/brand/hero.webp)
+# ⚡ Antigravity Token Overdrive
 
-[Abrir o desafio dos 6 agentes](index.html?preset=video&origem=gh-readme) · [Lista de espera do Vero Hub](https://tutoria.br5.com.br/vero-hub/lista?origem=gh-readme) · [English version (README-en.md)](README-en.md)
+### **Minha conta Pro não aguentava 2 horas. Hoje programo 5 horas e ainda sobra 73% da cota.**
 
----
+<p align="center">
+  <a href="https://samucamg.github.io/antigravity-token-overdrive/?preset=video&origem=gh-readme"><img src="https://img.shields.io/badge/Simulador_ao_Vivo-GitHub_Pages-8CEABB?style=for-the-badge&logo=googlechrome&logoColor=0B1021" alt="Abrir simulador ao vivo"></a>
+  <a href="#-placar-real-do-v%C3%ADdeo-91--85--73"><img src="https://img.shields.io/badge/Cota_Restante-91%25_%E2%86%92_73%25-22C55E?style=for-the-badge" alt="Placar de cota 91% para 73%"></a>
+  <a href="#-o-desafio-da-hamburgueria-2-rodadas"><img src="https://img.shields.io/badge/Desafio-Chef_3_%C3%97_22_Ajudante-68E8F4?style=for-the-badge" alt="Chef 3 vs 22 Ajudante"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-BAC0FF?style=for-the-badge" alt="Licença MIT"></a>
+</p>
 
-## O Relato do Autor
+<p align="center">
+  🇧🇷 <strong>Português (Brasil)</strong> · <a href="README-en.md">🇺🇸 English</a>
+</p>
 
-Antes, programando com o agente padrão do Google Antigravity, a minha cota da conta Pro acabava em menos de 2 horas de trabalho intenso. A sensação era de estar sempre pisando em ovos com medo do temido erro 429 de cota esgotada.
+<p align="center">
+  <a href="#-placar-real-do-v%C3%ADdeo-91--85--73">Placar Real (91% → 73%)</a> ·
+  <a href="#-o-desafio-da-hamburgueria-2-rodadas">Hamburgueria + Revanche</a> ·
+  <a href="#-os-6-laborat%C3%B3rios-interativos">6 Laboratórios</a> ·
+  <a href="#-copiar-as-regras-prontas-templates">Templates Prontos</a> ·
+  <a href="#-ecossistema-e-reposit%C3%B3rios-do-v%C3%ADdeo">Ecossistema</a>
+</p>
 
-Resolvi testar uma abordagem diferente: e se colocássemos uma equipe de seis agentes do `/swarm` para construir um sistema completo — uma hamburgueria com cardápio mobile, API assíncrona, banco de dados SQLite, painel da cozinha ao vivo, painel de senhas no balcão e uma bateria rigorosa de testes com hora do rush — sem estourar a cota?
+[**🕹️ Abrir Simulador Interativo (GitHub Pages)**](https://samucamg.github.io/antigravity-token-overdrive/?preset=video&origem=gh-readme) · [**🍔 Ver Código Real da Hamburgueria**](examples/hamburgueria-6-agentes/README.md) · [**🧲 Lista de Espera do Vero Hub**](https://tutoria.br5.com.br/vero-hub/lista?origem=gh-readme)
 
-A solução foi simples, mas transformadora. Hoje eu programo por mais de 5 horas seguidas mantendo a utilização da cota abaixo de 70%. Mais de 50 colegas desenvolvedores repetiram o mesmo teste em seus próprios projetos com o mesmo ganho de autonomia.
-
----
-
-## Chef × Ajudante Invisível: A Metáfora Central
-
-A grande virada de chave foi perceber uma coisa óbvia:
-
-> **"Eu tava pagando um chef cinco estrelas pra descascar batata."**
-
-Quando você pede para o modelo principal (o modelo Pro, mais pesado e caro) vasculhar seu disco, ler 15 arquivos, abrir dependências e procurar onde está uma função, você está gastando a cota mais preciosa do seu dia com trabalho puramente mecânico.
-
-- **O Chef (Modelo Principal / Pro)**: Fica focado exclusivamente no que exige inteligência profunda — desenhar a arquitetura, validar regras de negócio críticas e assinar a entrega final do código.
-- **O Ajudante Invisível (Modelo Leve / flash-lite)**: Faz todo o trabalho braçal de graça ou a custo quase nulo — busca arquivos com ripgrep, lê trechos, roda testes locais no terminal e filtra apenas o que realmente interessa antes de incomodar o Chef.
-
----
-
-## Os 6 Agentes da Hamburgueria
-
-No desafio do vídeo, a hamburgueria é erguida por seis agentes coordenados:
-
-1. **Garçom**: Constrói o cardápio interativo para celular (`public/celular.html` + `public/celular.js`), calculando combos e adicionais.
-2. **Caixa**: Constrói a API REST assíncrona de pedidos (`src/api.js` + `src/server.js`) com cálculo de cupons e descontos.
-3. **Arquivista**: Modela e isola o banco SQLite e o histórico de pedidos (`src/db.js` + `db/schema.sql`).
-4. **Chapeiro**: Cria a tela da cozinha em tempo real (`public/cozinha.html` + `public/cozinha.js`) com filas por etapa (chapa, montagem, pronto).
-5. **Locutor**: Desenvolve o painel do balcão (`public/balcao.html` + `public/balcao.js`) para TVs, com histórico e chamada sonora das senhas.
-6. **Fiscal**: Executa a bateria de validação (`tests/e2e.test.js` + `npm run rush`), garantindo idempotência (sem pedidos duplicados) e testando a hora do rush com 20 pedidos simultâneos.
+</div>
 
 ---
 
-## Os 5 Laboratórios do Simulador
-
-O repositório contém um laboratório estático completo, 100% autocontido, sem dependências e sem compilação:
-
-1. **01 Corrida (Replay Interativo)**: Compare a Rota A (o modelo principal lê todos os arquivos) contra a Rota B (triagem pelo ajudante invisível + decisão cirúrgica do Chef). Ative a "Tempestade de 429" para simular o comportamento sob estresse.
-2. **02 Planner (Calculadora de Cota)**: Planeje o orçamento diário de chamadas e volume de tarefas por worker. Use o botão **Meu Setup** para gerar permalinks compartilháveis com os seus parâmetros de equipe, diferenciando-os do cenário de referência do Samuel.
-3. **03 Subagentes (Matriz das 6 Peças)**: Configure quem lê, quem implementa e quem revisa cada uma das 6 peças do projeto. Copie ou baixe na hora regras prontas para Antigravity, Claude Code e Codex.
-4. **04 Desafio 429 (Simulação de Turnos)**: Administre uma janela de 8 horas e 6 unidades de cota. Conclua as entregas da hamburgueria equilibrando decisões do Chef e triagens do ajudante, e baixe um cartão PNG comprovando sua sobrevivência.
-5. **05 Auditor (Análise Estática Local)**: Cole arquivos de configuração combinados (`[GEMINI.md]` e `[mcp_config.json]`) para auditar contagem de regras, estimativa de tokens e detecção preventiva de segredos, com processamento 100% em memória no seu navegador (sem nenhum envio de rede).
+> [!IMPORTANT]
+> **Este laboratório, os templates (`GEMINI.md`, `CLAUDE.md`, `.geminiignore`) e o app completo da hamburgueria são 100% gratuitos e open source (MIT).**
+> Eles ensinam a separar trabalho mecânico de decisão arquitetural sem gastar cota do modelo principal à toa — funciona no **Google Antigravity**, **Claude Code** e **OpenAI Codex**.
 
 ---
 
-## Copiar as Regras Prontas (Templates)
+## 📊 Placar Real do Vídeo (91% → 85% → 73%)
 
-Você pode baixar os templates de configuração limpa diretamente na pasta [templates/](templates/):
+Antes, abrindo o `/swarm` com o agente padrão no Google Antigravity, minha conta Pro batia erro `HTTP 429` em menos de **2 horas**. Hoje programo **5 horas seguidas** mantendo folga na janela. No vídeo oficial, gravamos **duas rodadas completas de código real** na mesma janela de 5 horas:
 
-- [`templates/GEMINI.md`](templates/GEMINI.md): Regras de ouro para agentes Antigravity (Chef no topo, ajudante na base).
-- [`templates/CLAUDE.md`](templates/CLAUDE.md): Instruções de camadas para Claude Code (`vero-rapido` x `vero-profundo`).
-- [`templates/.geminiignore`](templates/.geminiignore): Lista de exclusões rigorosas para evitar que caches, bancos e logs saturem o contexto.
-- [`templates/mcp_config.clean.example.json`](templates/mcp_config.clean.example.json): Exemplo mínimo de configuração MCP com escopo seguro.
+| Etapa gravada no vídeo | O que foi construído | Chamadas e escala | Custo na janela de 5h | Resultado verificado |
+| :--- | :--- | :--- | :---: | :--- |
+| **Início da sessão** | Ambiente limpo + `CONTRATO_PEDIDO.md` | Conta Pro pronta | **91%** livres | Base de referência |
+| **Rodada 1 · Hamburgueria** | 6 agentes (`/swarm`): Garçom, Caixa, Arquivista, Chapeiro, Locutor e Fiscal | **Chef 3 × 22 Ajudante** (`flash-lite` escondido) · Rush **22 pedidos** | **-6 pts** (foi a **85%**) | 6/6 entregas · 0 duplicidades |
+| **Rodada 2 · Revanche Motoboy** | Entrega em domicílio (`em_entrega → entregue` na *Rua dos Craques*) | Técnico se empolgou e chamou **28 reservas até o Taffarel** | **-11 pts** (fechou em **73%**) | `8/8` testes + bug cômico `"retire agora"` |
+| **Estrangeiros & O VAR** | Teste dos 3 toques `< 300ms` + auditoria de segurança + 2ª opinião | **Claude Code** (`9/9`) + **Codex** (`0` furos) + **DeepSeek VAR** (`Chat Bridge`) | Sem cota da IDE no VAR | VAR errou *"chave por clique"*; venceu `chave_toque` |
+
+> [!TIP]
+> **A Lição de Ouro da Rodada 2:** a revanche com **28 reservas** gastou quase o dobro da primeira rodada inteira (11 pontos contra 6), porque o técnico gastou cota explicando a jogada para cada jogador no banco.
+> **Reserva é para trabalho braçal grande ou frentes independentes — não para cada vírgula.**
 
 ---
 
-## Como Rodar Localmente
+## 🍔 Chef × Ajudante Invisível: Como Funciona na Prática
 
-Este projeto é puramente estático (HTML, CSS e JavaScript puros). Não precisa de Node.js, npm, bundlers ou build.
-
-Basta iniciar qualquer servidor web local na raiz do projeto:
-
-```bash
-# Com Python 3
-python -m http.server 8000
-
-# Ou abra direto o index.html no seu navegador
+```mermaid
+flowchart LR
+    Contrato["CONTRATO_PEDIDO.md<br/>Estados + chave_toque"] --> Tecnico["Coordenador / Chef (#10)<br/>Pelé &amp; Tostão · 3 decisões"]
+    Tecnico -->|"Leitura, grep e testes (22x)"| Lateral["Ajudante Escondido (Cafu)<br/>flash-lite / vero-rapido"]
+    Tecnico -->|"Frentes paralelas"| Swarm["Garçom · Caixa · Arquivista<br/>Chapeiro · Locutor · Fiscal · Motoboy"]
+    Swarm -->|"HTTP 429? Entra o banco"| Reservas["Clubes &amp; Reservas (Vero Hub)<br/>DeepSeek · Groq · OpenRouter · AI Studio · OmniRoute"]
+    Swarm -->|"Lance polêmico (< 300ms)"| VAR["O VAR das IAs (Chat Bridge)<br/>DeepSeek Web · Claude Code 9/9 · Codex 0 furos"]
 ```
 
-Acesse em seu navegador:
-- [http://localhost:8000](http://localhost:8000)
-- [http://localhost:8000/index.html?preset=video&origem=gh-readme](http://localhost:8000/index.html?preset=video&origem=gh-readme) (abre direto no desafio dos 6 agentes)
+---
 
-Compatível nativamente com **Antigravity**, **Claude Code** e **Codex**.
+## 🖼️ Galeria Visual & Simulações do Vídeo
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/brand/arquitetura-6-agentes.webp" alt="Diagrama das 6 estações da hamburgueria conectadas por SSE e rush de 22 pedidos" width="100%"/></td>
+    <td width="50%"><img src="assets/brand/selecao-escalacao.webp" alt="Escalação tática no Vero Hub com Pelé/Tostão no ataque, Cafu na lateral e banco de reservas 429" width="100%"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>1. A Hamburgueria dos 6 Agentes (SSE + SQLite)</b><br/><sub>Garçom, Caixa, Arquivista, Chapeiro, Locutor e Fiscal no rush de 22 pedidos.</sub></td>
+    <td align="center"><b>2. A Escalação no Vero Hub (Seleção IA)</b><br/><sub>Pelé e Tostão decidem; Cafu corre a lateral; Raí, Gabigol e Falcão seguram os 429.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/brand/revanche-motoboy-var.webp" alt="Revanche do motoboy com 28 reservas e árbitro VAR verificando UUID de idempotência" width="100%"/></td>
+    <td width="50%"><img src="assets/sims/rush-quota-sim.gif" alt="Animação mostrando 22 pedidos no rush enquanto a barra de cota Pro termina em 73%" width="100%"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>3. A Revanche (28 Reservas) &amp; O VAR das IAs</b><br/><sub>Motoboy na Rua dos Craques + DeepSeek no Chat Bridge auditando <code>chave_toque</code>.</sub></td>
+    <td align="center"><b>4. Telemetria do Rush: 91% → 73% Sobrando</b><br/><sub>Animação gerada via Higgsfield ilustrando a drenagem mínima na janela de 5 horas.</sub></td>
+  </tr>
+</table>
+
+### Diagramas Vetoriais Animados (Simulador Local)
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/sims/roteamento.svg" alt="Placar Real: Chef 3 x 22 Ajudante Escondido" width="100%"/></td>
+    <td width="50%"><img src="assets/sims/paralelismo.svg" alt="Enxame dos 6 Agentes e Revanche do Motoboy" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/sims/contexto-isolado.svg" alt="Contexto Isolado e Lição dos 28 Reservas" width="100%"/></td>
+    <td width="50%"><img src="assets/sims/segunda-opiniao.svg" alt="O VAR das IAs: chave_toque vs chave por clique" width="100%"/></td>
+  </tr>
+</table>
 
 ---
 
-## Validação e Qualidade de Código
+## 🧪 Os 6 Laboratórios Interativos
 
-Para garantir conformidade de segurança e qualidade sem chamadas externas de rede:
+O repositório entrega uma aplicação web estática autocontida (zero dependências externas, CSP estrita e funcionamento offline via `index.html`):
+
+| Lab | Nome | O que você testa na prática |
+| :--- | :--- | :--- |
+| **01** | [**Corrida · Chef × Ajudante**](https://samucamg.github.io/antigravity-token-overdrive/#corrida) | Replay em tempo real das 6 entregas + botão **Tempestade de 429**. |
+| **02** | [**Planner & Meu Setup**](https://samucamg.github.io/antigravity-token-overdrive/#planner) | Calcula economia diária e gera permalink compartilhável com **Meu Setup**. |
+| **03** | [**Matriz das 6 Peças**](https://samucamg.github.io/antigravity-token-overdrive/#subagentes) | Define quem lê, escreve e revisa cada peça e exporta `GEMINI.md` e `CLAUDE.md`. |
+| **04** | [**Desafio 429**](https://samucamg.github.io/antigravity-token-overdrive/#desafio) | Administre 8h e 6 unidades de cota no rush dos 22 pedidos e baixe seu cartão PNG. |
+| **05** | [**Auditor Local**](https://samucamg.github.io/antigravity-token-overdrive/#auditor) | Audita tokens estimados e detecta chaves/segredos localmente em memória. |
+| **06** | [**Escalação, Revanche & VAR**](https://samucamg.github.io/antigravity-token-overdrive/#escalacao) | Simula a Rodada 1 (`-6 pts`), Rodada 2 com 28 reservas (`-11 pts`), Clubes e o **teste dos 3 toques (`< 300ms`) do VAR**. |
+
+---
+
+## 📂 Código Real da Hamburgueria (`examples/hamburgueria-6-agentes/`)
+
+O código completo que os agentes construíram nas duas rodadas do vídeo agora está incluído neste repositório em [`examples/hamburgueria-6-agentes/`](examples/hamburgueria-6-agentes/README.md):
+
+- **Contrato único**: [`CONTRATO_PEDIDO.md`](examples/hamburgueria-6-agentes/CONTRATO_PEDIDO.md) (`recebido → preparando → pronto → em_entrega → entregue`, `chave_toque` `UNIQUE`).
+- **Backend + SSE + SQLite**: `src/server.js`, `src/api.js`, `src/db.js`, `db/schema.sql`.
+- **4 Interfaces ao Vivo**: `public/celular.html`, `public/cozinha.html`, `public/balcao.html` e `public/motoboy.html` (da revanche!).
+- **9 Testes E2E Reais**: `tests/e2e.test.js` (5 testes, incluindo os **3 toques em 0, 90 e 180 ms < 300 ms** do Claude Code) + `tests/entrega.test.js` (4 testes da entrega por motoboy).
+
+---
+
+## 📋 Copiar as Regras Prontas (Templates)
+
+Pasta [`templates/`](templates/):
+
+- [`templates/GEMINI.md`](templates/GEMINI.md) — Regra de ouro Chef × Ajudante Escondido + lição da Rodada 2 + declaração obrigatória `Nome -> Modelo`.
+- [`templates/CLAUDE.md`](templates/CLAUDE.md) — Roteamento `Haiku / vero-rapido` × `Opus / vero-profundo`, suíte `npm test` (9/9) e `npm run rush`.
+- [`templates/.geminiignore`](templates/.geminiignore) — Bloqueio de `node_modules/`, bancos `.sqlite`, logs e caches para não inflar o contexto.
+- [`templates/GEMINI_RULES_ECONOMIA.md`](templates/GEMINI_RULES_ECONOMIA.md) — Resumo enxuto de economia de cota.
+- [`templates/mcp_config.clean.example.json`](templates/mcp_config.clean.example.json) — Exemplo mínimo e seguro de `mcp_config.json`.
+
+---
+
+## 📦 Repositórios do Vídeo & Ecossistema Overdrive
+
+| Projeto | Papel no vídeo / Ecossistema | Link |
+| :--- | :--- | :--- |
+| **Antigravity Token Overdrive** | Laboratório "Monte sua Escalação", templates e código da hamburgueria (este repo) | [**GitHub Pages Ao Vivo**](https://samucamg.github.io/antigravity-token-overdrive/?preset=video&origem=gh-readme) |
+| **Chat Bridge Overdrive** | Ponte MCP local para consultar o **VAR (DeepSeek web)** e outros 8 chats sem gastar cota da IDE | [**samucamg/chat-bridge-overdrive**](https://github.com/samucamg/chat-bridge-overdrive) |
+| **OmniRoute** | Agregador open-source (MIT) citado na escalação com centenas de modelos/provedores | [**diegosouzapw/OmniRoute**](https://github.com/diegosouzapw/OmniRoute) |
+| **Vero Hub** | Piloto automático com troca de conta aos 85%, pool Free+PRO e chaves locais criptografadas | [**samucamg/Vero-Hub**](https://github.com/samucamg/Vero-Hub) · [**Lista de Espera**](https://tutoria.br5.com.br/vero-hub/lista?origem=gh-readme) |
+| **Gemini Chat Overdrive** | Outro projeto do ecossistema conectando o Gemini web a ferramentas MCP locais | [**samucamg/gemini-chat-overdrive**](https://github.com/samucamg/gemini-chat-overdrive) |
+
+---
+
+## 🚀 Como Rodar e Validar Localmente
+
+Este simulador é puramente estático (HTML, CSS e JS puros). Não exige Node.js nem build para abrir no navegador:
 
 ```bash
-# Validar conformidade estática (sem scripts/estilos/imagens externas)
-python tools/check_static.py .
+python -m http.server 8000
+# Acesse http://localhost:8000/index.html?preset=video
+```
 
-# Verificar consistência de todos os links internos
+Para validar conformidade estática (zero CDN/scripts externos) e integridade dos links internos exatamente como o CI do repositório:
+
+```bash
+python tools/check_static.py .
 python tools/check_links.py .
 ```
+
+<div align="center">
+
+<sub>Projeto educativo independente de <a href="https://www.youtube.com/@SamucaTutoriais">Samuca Tutoriais</a>, sem vínculo ou patrocínio de Google, Anthropic ou OpenAI.<br/>As ilustrações de cena e a animação foram geradas via Higgsfield AI para fins didáticos.</sub>
+
+</div>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Cardápio Móvel — Brasa &amp; Smash</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-elevated: #1b2130;
+      --border: #262e40;
+      --border-active: #f59e0b;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-pressed: #d97706;
+      --accent-ink: #0b0d12;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --info: #38bdf8;
+      --info-bg: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --danger-text: #fecaca;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cart-pill.has-items {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .burger-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .burger-card.selected {
+      border-color: var(--border-active);
+      background: var(--surface-elevated);
+    }
+
+    .burger-main {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .burger-art {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 50% 45%, #232b3d 0%, #0f131c 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .burger-art svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .burger-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .burger-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .burger-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .burger-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .burger-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .burger-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .burger-subtotal {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .burger-subtotal strong {
+      color: var(--text);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .stepper-btn:active {
+      transform: scale(0.95);
+    }
+
+    .stepper-btn.plus {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .stepper-btn.plus:hover {
+      background: var(--accent-hover);
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .stepper-qty {
+      min-width: 28px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .item-obs-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .checkout-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-label {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .summary-total {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger);
+      color: var(--danger-text);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 58px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--accent-pressed);
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 56px;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--accent);
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .idempotency-note {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    /* Tela de Confirmação */
+    .confirm-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .confirm-kicker {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+    }
+
+    .order-number-huge {
+      margin: 0;
+      font-size: clamp(4.75rem, 22vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      text-shadow: 0 8px 32px rgba(245, 158, 11, 0.2);
+    }
+
+    .order-number-huge.is-pronto {
+      color: var(--success);
+      text-shadow: 0 8px 32px rgba(34, 197, 94, 0.25);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid transparent;
+    }
+
+    .status-recebido {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .status-preparando {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-hover);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .status-pronto {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .confirm-hint {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .confirm-items {
+      width: 100%;
+      list-style: none;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .confirm-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .confirm-item-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .confirm-item-obs {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    @media (min-width: 560px) {
+      main {
+        padding: 20px;
+      }
+
+      .burger-art {
+        width: 100px;
+        height: 100px;
+      }
+
+      .burger-art svg {
+        width: 88px;
+        height: 88px;
+      }
+    }
+
+    .delivery-mode-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .delivery-mode-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .delivery-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .delivery-option input[type="radio"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .delivery-option.is-active,
+    .delivery-option:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--text);
+    }
+
+    .address-wrap[hidden] {
+      display: none;
+    }
+
+    .text-input.is-invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .status-em_entrega {
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    .status-entregue {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">BRASA <span>&amp;</span> SMASH</h1>
+        <p class="brand-subtitle">Cardápio móvel • Pedido direto para a cozinha</p>
+      </div>
+      <div id="cart-pill" class="cart-pill" aria-live="polite">0 itens</div>
+    </header>
+
+    <main>
+      <section id="menu-view" aria-label="Cardápio de lanches">
+        <h2 class="section-heading">Escolha seus lanches</h2>
+        <div id="menu-list" class="menu-grid"></div>
+
+        <section class="checkout-panel" aria-label="Resumo e envio do pedido">
+          <div class="delivery-mode-wrap" role="radiogroup" aria-label="Tipo de entrega">
+            <span class="field-label">Como deseja receber?</span>
+            <div class="delivery-mode-group">
+              <label id="label-retirar" class="delivery-option is-active" for="modo-retirar">
+                <input type="radio" id="modo-retirar" name="tipo-entrega" value="retirar" checked />
+                <span>Retirar no balcão</span>
+              </label>
+              <label id="label-entregar" class="delivery-option" for="modo-entregar">
+                <input type="radio" id="modo-entregar" name="tipo-entrega" value="entregar" />
+                <span>Entregar</span>
+              </label>
+            </div>
+          </div>
+          <div id="endereco-wrap" class="item-obs-wrap address-wrap" hidden>
+            <label class="field-label" for="endereco-entrega">Endereço para entrega</label>
+            <input
+              id="endereco-entrega"
+              class="text-input"
+              type="text"
+              maxlength="240"
+              autocomplete="street-address"
+              placeholder="Rua, número, bairro e complemento"
+            />
+          </div>
+          <div class="item-obs-wrap">
+            <label class="field-label" for="obs-geral">Observação do pedido (opcional)</label>
+            <input
+              id="obs-geral"
+              class="text-input"
+              type="text"
+              maxlength="240"
+              placeholder="Ex.: sem cebola, ponto bem passado"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label" id="summary-count">0 itens selecionados</span>
+            <span class="summary-total" id="summary-total">R$ 0,00</span>
+          </div>
+
+          <div id="erro-banner" class="alert-error" role="alert" hidden></div>
+
+          <button id="btn-pedir" class="btn-primary" type="button">
+            Pedir
+          </button>
+
+          <p id="chave-debug" class="idempotency-note"></p>
+        </section>
+      </section>
+
+      <section id="confirmacao-view" aria-label="Confirmação do pedido" hidden>
+        <div class="confirm-card">
+          <p id="confirm-kicker" class="confirm-kicker">Pedido Confirmado</p>
+          <p id="pedido-numero" class="order-number-huge" aria-live="assertive">#000</p>
+          <span id="pedido-estado" class="status-badge status-recebido">RECEBIDO</span>
+          <p id="confirm-hint" class="confirm-hint">
+            Guarde este número e acompanhe no painel do balcão.
+          </p>
+
+          <ul id="pedido-itens" class="confirm-items"></ul>
+
+          <button id="btn-novo-pedido" class="btn-secondary" type="button">
+            Novo Pedido
+          </button>
+
+          <p id="confirm-meta" class="idempotency-note"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/celular.js"></script>
+</body>
+</html>

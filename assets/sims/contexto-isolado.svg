@@ -1,8 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="284" height="190" viewBox="0 0 284 190" role="img" aria-labelledby="titulo descricao">
-<title id="titulo">Contexto isolado</title><desc id="descricao">As tarefas de buscar e testar recebem contextos próprios e não todo o histórico.</desc>
-<rect width="284" height="190" rx="10" fill="#121a32"/>
-<g fill="#f1f3ff" font-family="system-ui,sans-serif" font-weight="650">
-<text x="16" y="33" font-size="17">Contexto isolado</text>
-<path d="M142 101V113H54V129 M142 113H230V129" fill="none" stroke="#aebcff" stroke-width="2"/>
-<g><rect x="104" y="58" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="142" y="84" font-size="12" text-anchor="middle">Seleção</text></g><g><rect x="16" y="129" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="54" y="155" font-size="12" text-anchor="middle">Busca</text></g><g><rect x="192" y="129" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="230" y="155" font-size="12" text-anchor="middle">Teste</text></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="titulo-isolamento desc-isolamento">
+  <title id="titulo-isolamento">Contexto Isolado + Lição dos 28 Reservas</title>
+  <desc id="desc-isolamento">Comparação entre contexto isolado com .geminiignore para trabalho braçal vs desperdício de 28 reservas explicando vírgula.</desc>
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .window-btn-close { fill: #ff6b75; }
+    .window-btn-min { fill: #ffc05c; }
+    .window-btn-max { fill: #51dca3; }
+    .card { fill: #0f172a; stroke: #394459; stroke-width: 1.5; rx: 10px; }
+    .card-accent { fill: #111e38; stroke: #68e8f4; stroke-width: 1.5; rx: 10px; }
+    .card-alert { fill: #1c1524; stroke: #ff6b75; stroke-width: 1.5; rx: 10px; }
+    .card-ok { fill: #0d1e26; stroke: #8ceabb; stroke-width: 1.5; rx: 10px; }
+    .text-title { font-family: Arial, sans-serif; font-weight: 700; fill: #f1f3ff; font-size: 14px; }
+    .text-sub { font-family: ui-monospace, Consolas, monospace; font-size: 11px; fill: #bac0ff; }
+    .text-metric { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 12px; fill: #8ceabb; }
+    .text-warning { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 11px; fill: #fddd80; }
+    .text-danger { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 11px; fill: #ff6b75; }
+    .badge { rx: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <!-- macOS Window Frame -->
+  <rect width="600" height="340" rx="12" fill="#060912" stroke="#394459" stroke-width="1.5"/>
+  <circle cx="24" cy="20" r="6" class="window-btn-close"/>
+  <circle cx="44" cy="20" r="6" class="window-btn-min"/>
+  <circle cx="64" cy="20" r="6" class="window-btn-max"/>
+  <text x="300" y="24" font-family="Arial, sans-serif" font-size="12" fill="#8a99ad" text-anchor="middle" font-weight="600">Contexto Isolado + Lição dos 28 Reservas</text>
+
+  <!-- Left: Contexto Isolado (.geminiignore) -->
+  <g transform="translate(25, 48)">
+    <rect width="265" height="225" class="card-ok"/>
+    
+    <!-- Header Box -->
+    <rect x="14" y="14" width="95" height="20" class="badge" fill="#133333" stroke="#8ceabb"/>
+    <text x="61" y="28" fill="#8ceabb" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">ARQUITETURA</text>
+
+    <text x="14" y="54" class="text-title" fill="#8ceabb">Contexto Isolado</text>
+    <text x="14" y="72" class="text-sub">Filtro Ativo: .geminiignore</text>
+    <line x1="14" y1="84" x2="251" y2="84" stroke="#394459" stroke-width="1"/>
+
+    <text x="14" y="108" font-family="Arial, sans-serif" font-size="12" fill="#f1f3ff">• Trabalho braçal grande isolado</text>
+    <text x="14" y="130" class="text-metric">✓ Zero ruído de arquivos irrelevantes</text>
+    <text x="14" y="152" class="text-sub">✓ Escopo blindado por subagente</text>
+    <text x="14" y="174" class="text-metric">✓ 100% tokens convertidos em código</text>
+
+    <!-- Bottom Metric Card -->
+    <rect x="14" y="188" width="237" height="26" rx="5" fill="#060912" stroke="#394459"/>
+    <text x="24" y="205" class="text-metric">Consumo cota: Mínimo necessário</text>
+  </g>
+
+  <!-- Right: Lição dos 28 Reservas (Desperdício) -->
+  <g transform="translate(310, 48)">
+    <rect width="265" height="225" class="card-alert"/>
+
+    <!-- Header Box -->
+    <rect x="14" y="14" width="85" height="20" class="badge" fill="#381a22" stroke="#ff6b75"/>
+    <text x="56" y="28" fill="#ff6b75" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">ARMADILHA</text>
+
+    <text x="14" y="54" class="text-title" fill="#ff6b75">28 Reservas no Prompt</text>
+    <text x="14" y="72" class="text-sub">Até o Taffarel no Banco...</text>
+    <line x1="14" y1="84" x2="251" y2="84" stroke="#394459" stroke-width="1"/>
+
+    <text x="14" y="108" font-family="Arial, sans-serif" font-size="12" fill="#f1f3ff">• 28 reservas convocados sem uso</text>
+    <text x="14" y="130" class="text-danger">✗ Custando 11 pts explicando vírgula</text>
+    <text x="14" y="152" class="text-warning">✗ Alucinação &amp; diluição de foco</text>
+    <text x="14" y="174" class="text-danger">✗ Esgotamento acelerado da janela</text>
+
+    <!-- Bottom Metric Card -->
+    <rect x="14" y="188" width="237" height="26" rx="5" fill="#060912" stroke="#394459"/>
+    <text x="24" y="205" class="text-danger">Desperdício: -11 pts por trivialidade</text>
+  </g>
+
+  <!-- Bottom Synthesis Banner -->
+  <g transform="translate(25, 283)">
+    <rect width="550" height="42" class="card"/>
+    <text x="20" y="26" class="text-warning">Regra de Ouro:</text>
+    <text x="120" y="26" font-family="Arial, sans-serif" font-size="11" fill="#f1f3ff">Isole o contexto antes do despacho. Cada token no prompt tem que jogar como titular.</text>
+  </g>
+</svg>

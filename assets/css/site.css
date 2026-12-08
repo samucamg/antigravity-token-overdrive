@@ -91,3 +91,26 @@ footer{padding-block:1rem 2rem}
 .setup-permalink-box input{width:100%}
 .setup-permalink-box .controls,.setup-permalink-box>button,.setup-permalink-box>a{margin:.5rem .5rem 0 0}
 @media (prefers-reduced-motion:reduce){.setup-permalink-box.flash{animation:none;outline:2px solid var(--accent)}}
+
+/* Video v5 Showcase, Higgsfield Gallery & Lab 06 Squad/VAR */
+.hero-showcase{display:grid;gap:1.1rem;grid-template-columns:1.15fr .85fr;align-items:center}
+.hero-art{margin:0;padding:.45rem;background:var(--card);border:1px solid var(--border);border-radius:.95rem}
+.hero-art img{width:100%;height:auto;border-radius:.6rem;display:block}
+.v5-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:.95rem}
+.metric-pill{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:.65rem .8rem}
+.metric-pill strong{display:block;font-size:1.1rem;color:var(--accent)}
+.metric-pill span{font-size:.86rem;color:var(--dim)}
+.showcase-grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:.9rem}
+.showcase-grid figure{background:var(--card);border:1px solid var(--border);border-radius:.8rem;padding:.5rem}
+.showcase-grid figcaption{font-size:.88rem;padding:.45rem .35rem .15rem}
+.quota-meter{background:var(--card);border:1px solid var(--border);border-radius:999px;height:14px;overflow:hidden;margin-block:.45rem .7rem}
+.quota-fill{height:100%;background:linear-gradient(90deg,var(--accent),#51dca3);transition:width .35s ease}
+.var-box{margin-top:.9rem;padding:.9rem;background:var(--card);border:1px dashed var(--border);border-radius:.8rem}
+.bug-callout{color:#fddd80;font-weight:600}
+@media(max-width:860px){
+  .hero-showcase{grid-template-columns:1fr}
+  .v5-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .v5-metrics,.showcase-grid{grid-template-columns:1fr}
+}

@@ -28,38 +28,38 @@ const Overdrive = (() => {
     {id:'garcom',name:'Garçom',role:'Cardápio no celular',nameEn:'Waiter',roleEn:'Mobile menu',
       file:'public/celular.html + public/celular.js',files:['public/celular.html','public/celular.js'],
       helper:'Romário',readDoc:'CONTRATO_PEDIDO.md',readLines:5,
-      result:'cardapio mobile com 14 combos e adicionais',resultEn:'mobile menu with 14 combos and add-ons',
+      result:'cardápio mobile com entrega + chave_toque por tentativa',resultEn:'mobile menu with delivery + per-attempt chave_toque',
       triage:'Ajudante lista combos e preços',triageEn:'Helper parses combos & prices',
       decision:'Chef aprova UX mobile',decisionEn:'Chef validates mobile UX'},
     {id:'caixa',name:'Caixa',role:'API de pedidos',nameEn:'Cashier',roleEn:'Orders API',
       file:'src/api.js + src/server.js',files:['src/api.js','src/server.js'],
       helper:'Cafu',readDoc:'CONTRATO_PEDIDO.md',readLines:5,
-      result:'rotas POST /pedidos e GET /pedidos/:id com cupom',resultEn:'POST /pedidos and GET /pedidos/:id routes with coupons',
+      result:'rotas POST /pedidos, PATCH /pedidos/:id e SSE /eventos',resultEn:'POST /pedidos, PATCH /pedidos/:id and /eventos SSE',
       triage:'Ajudante checa rotas POST/GET',triageEn:'Helper checks POST/GET routes',
       decision:'Chef valida regras de negócio',decisionEn:'Chef validates business logic'},
     {id:'arquivista',name:'Arquivista',role:'Banco SQLite e histórico',nameEn:'Archivist',roleEn:'SQLite & history',
       file:'src/db.js + db/schema.sql',files:['src/db.js','db/schema.sql'],
       helper:'Garrincha',readDoc:'CONTRATO_PEDIDO.md',readLines:5,
-      result:'tabelas pedidos, itens_pedido e historico_status',resultEn:'pedidos, itens_pedido and historico_status tables',
+      result:'tabelas pedidos, historico_estados e UNIQUE(chave_toque)',resultEn:'pedidos, historico_estados and UNIQUE(chave_toque)',
       triage:'Ajudante valida tabelas e índices',triageEn:'Helper validates tables & indexes',
       decision:'Chef valida ACID e histórico',decisionEn:'Chef validates ACID & history'},
     {id:'chapeiro',name:'Chapeiro',role:'Tela da cozinha',nameEn:'Grill Cook',roleEn:'Kitchen screen',
       file:'public/cozinha.html + public/cozinha.js',files:['public/cozinha.html','public/cozinha.js'],
       helper:'Ronaldinho',readDoc:'src/api.js',readLines:12,
-      result:'comandas ao vivo (Na Chapa, Montagem, Pronto)',resultEn:'live tickets (Grill, Assembly, Ready)',
+      result:'comandas ao vivo + destaque amarelo para "Sem cebola"',resultEn:'live tickets + yellow highlight for "Sem cebola"',
       triage:'Ajudante mapeia eventos de tela',triageEn:'Helper maps screen events',
       decision:'Chef confere renderização em tempo real',decisionEn:'Chef validates real-time rendering'},
     {id:'locutor',name:'Locutor',role:'Painel do balcão',nameEn:'Announcer',roleEn:'Counter display',
       file:'public/balcao.html + public/balcao.js',files:['public/balcao.html','public/balcao.js'],
       helper:'Rivaldo',readDoc:'src/api.js',readLines:9,
-      result:'painel de senhas com as últimas 5 chamadas',resultEn:'ticket panel with the last 5 calls',
+      result:'painel PREPARANDO / PRONTO e chamada sonora no balcão',resultEn:'PREPARING / READY board and audio counter calls',
       triage:'Ajudante extrai fila de senhas',triageEn:'Helper extracts ticket queue',
       decision:'Chef define transição e voz',decisionEn:'Chef tunes transition & audio'},
-    {id:'fiscal',name:'Fiscal',role:'Testes, duplicação e rush 20',nameEn:'Inspector',roleEn:'Tests, duplicates & rush 20',
-      file:'tests/e2e.test.js + npm run rush',files:['tests/e2e.test.js'],cmd:'npm run rush',
+    {id:'fiscal',name:'Fiscal',role:'Testes, duplicação e rush 22',nameEn:'Inspector',roleEn:'Tests, duplicates & rush 22',
+      file:'tests/e2e.test.js + tests/entrega.test.js',files:['tests/e2e.test.js','tests/entrega.test.js'],cmd:'npm test',
       helper:'Bebeto',readDoc:'CONTRATO_PEDIDO.md',readLines:5,
-      result:'22 testes passaram · 20 pedidos simultâneos · 0 duplicidades',resultEn:'22 tests passed · 20 concurrent orders · 0 duplicates',
-      triage:'Ajudante roda suite e coleta falhas',triageEn:'Helper runs suite & collects failures',
+      result:'9/9 testes passaram · 22 pedidos no rush · 0 duplicidades',resultEn:'9/9 tests passed · 22 rush orders · 0 duplicates',
+      triage:'Ajudante roda suíte e coleta falhas',triageEn:'Helper runs suite & collects failures',
       decision:'Chef assina aprovação final',decisionEn:'Chef signs off final delivery'}
   ];
 
@@ -106,7 +106,7 @@ const Overdrive = (() => {
 
   // Saída simulada coerente com a matriz de papéis (read/impl/rev: 'ajudante' | 'chef').
   function terminalLines(piece,cfg,en) {
-    const who = (role,phase) => role==='chef' ? (en?'[Chef · main]':'[Chef · principal]') : `[${en?'Helper':'Ajudante'} · ${piece.helper}]`;
+    const who = (role) => role==='chef' ? (en?'[Chef · main]':'[Chef · principal]') : `[${en?'Helper':'Ajudante'} · ${piece.helper}]`;
     const name = en ? piece.nameEn : piece.name, files = piece.files.join(' + ');
     const calls = ['read','impl','rev'].filter(k=>cfg[k]==='chef').length;
     const out = [`$ [${name}] ${piece.file}`];
@@ -127,7 +127,7 @@ const Overdrive = (() => {
     {key:'arquivista', name:'SQLite & schema (Arquivista)', nameEn:'SQLite & schema (Archivist)', type:'design'},
     {key:'chapeiro', name:'Tela da cozinha (Chapeiro)', nameEn:'Kitchen screen (Grill Cook)', type:'triage'},
     {key:'locutor', name:'Painel de senhas (Locutor)', nameEn:'Counter display (Announcer)', type:'triage'},
-    {key:'fiscal', name:'Hora do rush: 20 pedidos (Fiscal)', nameEn:'Rush hour: 20 orders (Inspector)', type:'review'}
+    {key:'fiscal', name:'Hora do rush: 22 pedidos (Fiscal)', nameEn:'Rush hour: 22 orders (Inspector)', type:'review'}
   ];
 
   function game(initial) {
@@ -160,6 +160,117 @@ const Overdrive = (() => {
     return next;
   }
 
+  // Dados e simulações do vídeo v5 (Lab 06 — Seleção, Revanche 28 Reservas & VAR)
+  const videoScoreboard = {
+    startQuota: 91,
+    round1Cost: 6,
+    afterRound1: 85,
+    round2Cost: 11,
+    finalQuota: 73,
+    chefCalls: 3,
+    helperCalls: 22,
+    rushOrders: 22,
+    reservesCount: 28,
+    testsPassing: 9
+  };
+
+  const squadClubs = {
+    omniroute: {label:'OmniRoute (localhost:20128/v1)', labelEn:'OmniRoute (localhost:20128/v1)', note:'Agrega provedores gratuitos + APIs externas no seletor do Antigravity.', noteEn:'Aggregates free providers + external APIs into Antigravity selector.', discount:0},
+    deepseek: {label:'DeepSeek API + Web VAR', labelEn:'DeepSeek API + Web VAR', note:'Custo ultrabaixo nos reservas de código e segunda opinião pelo Chat Bridge.', noteEn:'Ultra-low cost for coding reserves and second opinion via Chat Bridge.', discount:1},
+    groq: {label:'Groq (Qwen 3.8 27B / GPT-OSS 120B)', labelEn:'Groq (Qwen 3.8 27B / GPT-OSS 120B)', note:'Velocidade extrema para triagem, leitura em lote e testes no terminal.', noteEn:'Extreme speed for triage, batch reads, and terminal tests.', discount:1},
+    openrouter: {label:'OpenRouter (Haiku / MiMo / Muse)', labelEn:'OpenRouter (Haiku / MiMo / Muse)', note:'Banco de reservas flexível para assumir automaticamente em caso de HTTP 429.', noteEn:'Flexible reserve bench for automatic HTTP 429 failover.', discount:0},
+    aistudio: {label:'Google AI Studio + Cotas Grátis', labelEn:'Google AI Studio + Free Quotas', note:'Combina chaves gratuitas e contas Free antes de gastar a cota PRO.', noteEn:'Combines free API keys and Free accounts before spending PRO quota.', discount:1},
+    verohub_pool: {label:'Vero Hub (Pool Multi-Conta + Reservas)', labelEn:'Vero Hub (Multi-Account Pool + Reserves)', note:'Troca de conta aos 85% e substitui quem cair com 429 sem interromper o agente.', noteEn:'Rotates accounts at 85% and swaps 429 players without interrupting thinking.', discount:2}
+  };
+
+  const squadSchemes = {
+    titulares: {
+      id: 'titulares',
+      title: 'Rodada 1 · 6 Titulares + Cafu Escondido',
+      titleEn: 'Round 1 · 6 Starters + Hidden Wingback Cafu',
+      cost: 6,
+      start: 91,
+      lineup: 'Ataque (#10): Pelé & Tostão (decidem, 3x) · Meio: Kaká, Zico, Rivaldo · Lateral: Cafu (flash-lite escondido, 22x) · Banco: Raí, Gabigol, Falcão, Vini Jr.',
+      lineupEn: 'Forwards (#10): Pelé & Tostão (decide only, 3x) · Midfield: Kaká, Zico, Rivaldo · Wingback: Cafu (hidden flash-lite, 22x) · Bench: Raí, Gabigol, Falcão, Vini Jr.',
+      summary: 'Placar real: Chef 3 × 22 Ajudante · 6/6 entregas · Rush de 22 pedidos sem duplicar comanda.',
+      summaryEn: 'Real score: Chef 3 × 22 Helper · 6/6 deliverables · 22-order rush with zero duplicates.',
+      lesson: 'Começou em 91% e caiu apenas 6 pontos (foi para 85%). O ajudante escondido segurou quase todo o trabalho braçal.',
+      lessonEn: 'Started at 91% and dropped only 6 points (to 85%). The hidden helper handled nearly all mechanical legwork.',
+      bug: ''
+    },
+    revanche28: {
+      id: 'revanche28',
+      title: 'Rodada 2 · Revanche Motoboy (28 Reservas até Taffarel)',
+      titleEn: 'Round 2 · Delivery Rematch (28 Reserves up to Taffarel)',
+      cost: 11,
+      start: 85,
+      lineup: 'Coordenador chamou 28 reservas (Romário, Cafu, Garrincha, Ronaldinho, Bebeto... até Taffarel) para entrega em domicílio (public/motoboy.html, 8/8 testes).',
+      lineupEn: 'Coordinator spawned 28 reserves (Romário, Cafu, Garrincha, Ronaldinho, Bebeto... up to Taffarel) for courier delivery (public/motoboy.html, 8/8 tests).',
+      summary: 'Entrega funcionando na Rua dos Craques (em_entrega → entregue), mas custou 11 pontos (85% → 73%).',
+      summaryEn: 'Delivery worked on Rua dos Craques (em_entrega → entregue), but cost 11 quota points (85% → 73%).',
+      lesson: 'Lição real do vídeo: chamar 28 reservas cansa o técnico explicando a jogada para cada um. Reserva é pra trabalho braçal grande, não pra cada vírgula!',
+      lessonEn: 'Real video lesson: spawning 28 reserves tires the coach explaining every play. Use reserves for big mechanical chunks, not every comma!',
+      bug: '[Bug cômico gravado] O Locutor ainda anunciou "RETIRE AGORA" no balcão para um pedido que ia de motoboy!',
+      bugEn: '[Funny bug on video] Counter announcer shouted "PICK UP NOW" for an order meant for motorcycle delivery!'
+    },
+    selecao_ideal: {
+      id: 'selecao_ideal',
+      title: 'Seleção Ideal · + Claude Code (9/9) + Codex (0 furos)',
+      titleEn: 'Ideal Squad · + Claude Code (9/9) + Codex (0 holes)',
+      cost: 4,
+      start: 85,
+      lineup: 'Reservas apenas em blocos grandes + Claude Code (teste dos 3 toques < 300ms: 9/9) + Codex (auditoria de API: 0 furos) + VAR revisado.',
+      lineupEn: 'Reserves only on large decoupled chunks + Claude Code (< 300ms triple-tap test: 9/9) + Codex (API audit: 0 holes) + reviewed VAR.',
+      summary: 'Mesma entrega do motoboy + cobertura 9/9 evitando overhead de 28 briefings redundantes.',
+      summaryEn: 'Same delivery scope + 9/9 test coverage while avoiding redundant coordinator briefings across 28 micro-agents.',
+      lesson: 'Economia estimada de ~7 pontos na revanche frente aos 11 pontos gastos com micro-delegação excessiva.',
+      lessonEn: 'Estimated ~7-point saving on the rematch compared to 11 points spent on excessive micro-delegation.',
+      bug: 'Locutor corrigido: pedidos com endereco !== null vão direto para /motoboy.html e não disparam "Retire agora".',
+      bugEn: 'Announcer fixed: orders with endereco !== null route straight to /motoboy.html without triggering counter pickup.'
+    }
+  };
+
+  function simulateSquad({scheme='titulares', club='omniroute'}) {
+    const base = squadSchemes[scheme] || squadSchemes.titulares;
+    const clubInfo = squadClubs[club] || squadClubs.omniroute;
+    const effectiveCost = Math.max(2, base.cost - clubInfo.discount);
+    const remaining = Math.max(0, base.start - effectiveCost);
+    return {
+      scheme: base,
+      club: clubInfo,
+      cost: effectiveCost,
+      remaining
+    };
+  }
+
+  function simulateVarTap(mode) {
+    const byClick = mode === 'por_clique';
+    if (byClick) {
+      return {
+        mode,
+        ordersCreated: 3,
+        events: [
+          '0ms  POST /pedidos { chave_toque: "uuid-click-1" } -> 201 Created (#027)',
+          '90ms POST /pedidos { chave_toque: "uuid-click-2" } -> 201 Created (#028)',
+          '180ms POST /pedidos { chave_toque: "uuid-click-3" } -> 201 Created (#029)'
+        ],
+        verdict: '✕ 3 pedidos na chapa! O VAR (DeepSeek) sugeriu "chave por clique": se o UUID muda a cada clique, a idempotência falha. Até o VAR precisa de revisão!',
+        verdictEn: '✕ 3 duplicate orders! The VAR (DeepSeek) suggested "key per click": if UUID changes per click, idempotency breaks. Even the VAR needs code review!'
+      };
+    }
+    return {
+      mode: 'por_compra',
+      ordersCreated: 1,
+      events: [
+        '0ms   POST /pedidos { chave_toque: "uuid-carrinho-027" } -> 201 Created (#027)',
+        '90ms  POST /pedidos { chave_toque: "uuid-carrinho-027" } -> 200 OK (retorna #027)',
+        '180ms POST /pedidos { chave_toque: "uuid-carrinho-027" } -> 200 OK (retorna #027)'
+      ],
+      verdict: '✓ 1 único pedido (#027) em < 300ms! Contrato real: chave_toque gerada uma vez por tentativa de compra + índice UNIQUE no SQLite.',
+      verdictEn: '✓ Single order (#027) in < 300ms! Real contract: chave_toque generated once per purchase attempt + UNIQUE constraint in SQLite.'
+    };
+  }
+
   const record = value => value!==null && typeof value==='object' && !Array.isArray(value);
 
   function audit(text) {
@@ -177,6 +288,6 @@ const Overdrive = (() => {
     return {files:doc.filter(line=>/^\s*file:\s*\S/i.test(line)).length,rules:doc.filter(line=>/^\s*rule:\s*\S/i.test(line)).length,lines:lines.length,bytes,tokens:Math.ceil(bytes/4),servers:Object.keys(config.mcpServers).length,secrets};
   }
 
-  return {limits,seed,setup,plan,race,burgerCase,burgerPieces,terminalLines,routes,gameTasks,game,move,audit};
+  return {limits,seed,setup,plan,race,burgerCase,burgerPieces,terminalLines,routes,gameTasks,game,move,audit,videoScoreboard,squadClubs,squadSchemes,simulateSquad,simulateVarTap};
 })();
 if(typeof module!=='undefined') module.exports=Overdrive;

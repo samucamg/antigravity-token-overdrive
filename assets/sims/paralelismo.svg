@@ -1,8 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="284" height="190" viewBox="0 0 284 190" role="img" aria-labelledby="titulo descricao">
-<title id="titulo">Paralelismo</title><desc id="descricao">Busca e teste independentes rodam lado a lado antes de a decisão reunir resultados.</desc>
-<rect width="284" height="190" rx="10" fill="#121a32"/>
-<g fill="#f1f3ff" font-family="system-ui,sans-serif" font-weight="650">
-<text x="16" y="33" font-size="17">Paralelismo</text>
-<path d="M54 100V113H142V128 M230 100V113H142" fill="none" stroke="#aebcff" stroke-width="2"/>
-<g><rect x="16" y="58" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="54" y="84" font-size="12" text-anchor="middle">Busca</text></g><g><rect x="192" y="58" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="230" y="84" font-size="12" text-anchor="middle">Teste</text></g><g><rect x="104" y="129" width="76" height="42" rx="10" fill="#222c51" stroke="#aebcff"/><text x="142" y="155" font-size="12" text-anchor="middle">Junção</text></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="titulo-paralelismo desc-paralelismo">
+  <title id="titulo-paralelismo">Enxame dos 6 Agentes + Revanche Motoboy</title>
+  <desc id="desc-paralelismo">CONTRATO_PEDIDO.md coordenando Garçom, Caixa, Arquivista, Chapeiro, Locutor e Fiscal com Rodada 2 do Motoboy.</desc>
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+    @keyframes sweep { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+    .window-btn-close { fill: #ff6b75; }
+    .window-btn-min { fill: #ffc05c; }
+    .window-btn-max { fill: #51dca3; }
+    .card { fill: #0f172a; stroke: #394459; stroke-width: 1.5; rx: 8px; }
+    .card-accent { fill: #111e38; stroke: #68e8f4; stroke-width: 1.5; rx: 8px; }
+    .card-swarm { fill: #0c1527; stroke: #394459; stroke-width: 1.2; rx: 6px; }
+    .text-title { font-family: Arial, sans-serif; font-weight: 700; fill: #f1f3ff; font-size: 13px; }
+    .text-sub { font-family: ui-monospace, Consolas, monospace; font-size: 10px; fill: #bac0ff; }
+    .text-metric { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 11px; fill: #8ceabb; }
+    .text-warning { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 10px; fill: #fddd80; }
+    .agent-pill { fill: #1a2744; stroke: #68e8f4; stroke-width: 1; rx: 4px; }
+    .flow-line { stroke: #68e8f4; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; animation: sweep 3s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line, * { animation: none !important; }
+    }
+  </style>
+
+  <!-- macOS Window Frame -->
+  <rect width="600" height="340" rx="12" fill="#060912" stroke="#394459" stroke-width="1.5"/>
+  <circle cx="24" cy="20" r="6" class="window-btn-close"/>
+  <circle cx="44" cy="20" r="6" class="window-btn-min"/>
+  <circle cx="64" cy="20" r="6" class="window-btn-max"/>
+  <text x="300" y="24" font-family="Arial, sans-serif" font-size="12" fill="#8a99ad" text-anchor="middle" font-weight="600">Enxame dos 6 Agentes + Revanche Motoboy</text>
+
+  <!-- Top Contract Bar -->
+  <rect x="25" y="45" width="550" height="34" class="card-accent"/>
+  <text x="40" y="66" class="text-sub" fill="#68e8f4" font-weight="700">CONTRATO_PEDIDO.md</text>
+  <text x="210" y="66" font-family="Arial, sans-serif" font-size="11" fill="#f1f3ff">SSOT Imutável • Paralelismo Determinístico sem Drift</text>
+  <rect x="500" y="52" width="62" height="20" class="agent-pill"/>
+  <text x="531" y="66" class="text-metric" text-anchor="middle">SYNC</text>
+
+  <!-- 6 Agents Swarm Grid (Rush 22) -->
+  <g transform="translate(25, 92)">
+    <!-- Swarm Container -->
+    <rect width="550" height="138" class="card"/>
+    <text x="16" y="22" class="text-title" fill="#bac0ff">Enxame Especializado (Rush 22 Simultâneo)</text>
+
+    <!-- Agent 1: Garçom -->
+    <g transform="translate(14, 34)">
+      <rect width="82" height="92" class="card-swarm"/>
+      <text x="41" y="22" class="text-metric" text-anchor="middle">1. Garçom</text>
+      <text x="41" y="44" class="text-sub" text-anchor="middle">Recepção</text>
+      <text x="41" y="62" class="text-sub" fill="#8a99ad" text-anchor="middle">Payload</text>
+      <text x="41" y="80" class="text-metric" text-anchor="middle">OK 200</text>
+    </g>
+
+    <!-- Agent 2: Caixa -->
+    <g transform="translate(102, 34)">
+      <rect width="82" height="92" class="card-swarm"/>
+      <text x="41" y="22" class="text-metric" text-anchor="middle">2. Caixa</text>
+      <text x="41" y="44" class="text-sub" text-anchor="middle">Validação</text>
+      <text x="41" y="62" class="text-sub" fill="#8a99ad" text-anchor="middle">Schema</text>
+      <text x="41" y="80" class="text-metric" text-anchor="middle">Validado</text>
+    </g>
+
+    <!-- Agent 3: Arquivista -->
+    <g transform="translate(190, 34)">
+      <rect width="82" height="92" class="card-swarm"/>
+      <text x="41" y="22" class="text-metric" text-anchor="middle">3. Arquivista</text>
+      <text x="41" y="44" class="text-sub" text-anchor="middle">Estado/Log</text>
+      <text x="41" y="62" class="text-sub" fill="#8a99ad" text-anchor="middle">Snapshot</text>
+      <text x="41" y="80" class="text-metric" text-anchor="middle">Gravado</text>
+    </g>
+
+    <!-- Agent 4: Chapeiro -->
+    <g transform="translate(278, 34)">
+      <rect width="82" height="92" class="card-swarm"/>
+      <text x="41" y="22" class="text-metric" text-anchor="middle">4. Chapeiro</text>
+      <text x="41" y="44" class="text-sub" text-anchor="middle">Execução</text>
+      <text x="41" y="62" class="text-sub" fill="#8a99ad" text-anchor="middle">Montagem</text>
+      <text x="41" y="80" class="text-metric" text-anchor="middle">Pronto</text>
+    </g>
+
+    <!-- Agent 5: Locutor -->
+    <g transform="translate(366, 34)">
+      <rect width="82" height="92" class="card-swarm"/>
+      <text x="41" y="22" class="text-metric" text-anchor="middle">5. Locutor</text>
+      <text x="41" y="44" class="text-sub" text-anchor="middle">Eventos</text>
+      <text x="41" y="62" class="text-sub" fill="#8a99ad" text-anchor="middle">Broadcast</text>
+      <text x="41" y="80" class="text-metric" text-anchor="middle">Emitido</text>
+    </g>
+
+    <!-- Agent 6: Fiscal -->
+    <g transform="translate(454, 34)">
+      <rect width="82" height="92" class="card-swarm" stroke="#68e8f4"/>
+      <text x="41" y="22" class="text-warning" text-anchor="middle">6. Fiscal</text>
+      <text x="41" y="44" class="text-sub" text-anchor="middle">Rush 22</text>
+      <text x="41" y="62" class="text-sub" fill="#8a99ad" text-anchor="middle">Auditoria</text>
+      <text x="41" y="80" class="text-metric" text-anchor="middle">Zero Falha</text>
+    </g>
+  </g>
+
+  <!-- Bottom: Rodada 2 Revanche Motoboy -->
+  <g transform="translate(25, 240)">
+    <rect width="550" height="85" class="card-accent"/>
+    <text x="18" y="24" class="text-title" fill="#fddd80">Rodada 2: Revanche Motoboy</text>
+    <text x="18" y="42" class="text-sub">Transição de Estado Crítica:</text>
+    
+    <!-- State Flow Badge -->
+    <rect x="18" y="50" width="130" height="24" rx="5" fill="#0f172a" stroke="#394459"/>
+    <text x="83" y="66" class="text-sub" text-anchor="middle" fill="#bac0ff">em_entrega</text>
+    
+    <path d="M 154 62 L 184 62" class="flow-line"/>
+    <polygon points="184,59 190,62 184,65" fill="#68e8f4"/>
+
+    <rect x="194" y="50" width="130" height="24" rx="5" fill="#0f172a" stroke="#8ceabb"/>
+    <text x="259" y="66" class="text-metric" text-anchor="middle">entregue</text>
+
+    <!-- Verification notes -->
+    <text x="345" y="38" class="text-metric">✓ Idempotência validada</text>
+    <text x="345" y="54" class="text-sub" fill="#8ceabb">✓ Contrato respeitado em voo</text>
+    <text x="345" y="70" class="text-warning">✓ 0 corrida órfã / 0 race condition</text>
+  </g>
+</svg>

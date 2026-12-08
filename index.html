@@ -19,12 +19,23 @@
 </div></header>
 <main class="wrap" id="conteudo" tabindex="-1">
 <section class="hero" id="topo">
-<p class="eyebrow" data-en="FIELD GUIDE / 6 AGENTS &amp; ZERO WASTE">GUIA DE CAMPO / 6 AGENTES E ZERO DESPERDÍCIO</p>
-<h1 data-en="My Antigravity Pro quota used to run out in 2 hours. Today I code for 5.">Minha cota do Antigravity acabava em menos de 2 horas. Hoje eu programo por 5.</h1>
-<p class="lede" data-en="6 AI agents from Google Antigravity swarm build a burger shop before the Pro quota expires. The secret? Stop paying the head chef to peel potatoes.">6 agentes de IA do /swarm do Google Antigravity constroem uma hamburgueria completa antes da cota Pro acabar. O segredo? Eu parei de pagar o Chef pra descascar batata.</p>
-<div class="controls"><a class="button primary" href="#corrida" data-en="Open the 6-agent challenge">Abrir o desafio dos 6 agentes</a><a class="button" href="https://tutoria.br5.com.br/vero-hub/lista?origem=gh-simulador" target="_blank" rel="noopener" data-en="Join waitlist">Lista de espera Vero Hub</a><a class="button" href="#fatos" data-en="Read technical facts">Ver fatos técnicos</a></div>
+<div class="hero-showcase">
+<div>
+<p class="eyebrow" data-en="FIELD GUIDE / 6 AGENTS · 2 ROUNDS · 73% QUOTA LEFT">GUIA DE CAMPO / 6 AGENTES · 2 RODADAS · SOBROU 73%</p>
+<h1 data-en="My Antigravity Pro quota used to run out in 2 hours. Today I code for 5.">Minha conta Pro não aguentava 2 horas. Hoje programo 5 horas e sobra cota.</h1>
+<p class="lede" data-en="6 AI agents from Google Antigravity swarm build a complete burger shop with a 22-order rush and a delivery rematch — dropping quota from 91% to 73% (Chef 3 × 22 Hidden Helper calls).">6 agentes do /swarm constroem uma hamburgueria completa do zero, enfrentam rush de 22 pedidos e revanche com motoboy — indo de 91% para 73% de cota (placar Chef 3 × 22 Ajudante escondido).</p>
+<div class="controls"><a class="button primary" href="#corrida" data-en="Open the 6-agent challenge">Abrir o desafio dos 6 agentes</a><a class="button" href="#escalacao" data-en="Build your Squad &amp; VAR">Monte sua Escalação &amp; VAR</a><a class="button" href="https://tutoria.br5.com.br/vero-hub/lista?origem=gh-simulador" target="_blank" rel="noopener" data-en="Join waitlist">Lista de espera Vero Hub</a><a class="button" href="examples/hamburgueria-6-agentes/CONTRATO_PEDIDO.md" data-en="Inspect real app contract">Ver código real (Hamburgueria)</a></div>
+</div>
+<figure class="hero-art"><img src="assets/brand/hero.webp" alt="Chef robô avaliando arquitetura enquanto o ajudante veloz executa 22 tarefas e preserva 73% da cota Pro" data-alt-en="Head chef robot reviewing architecture while the lightweight helper runs 22 tasks and saves 73% Pro quota"></figure>
+</div>
+<div class="v5-metrics">
+<div class="metric-pill"><strong>91% → 73%</strong><span data-en="Pro quota left after 2 rounds (-6 R1, -11 R2)">Cota Pro após 2 rodadas (-6 R1, -11 R2)</span></div>
+<div class="metric-pill"><strong>Chef 3 × 22</strong><span data-en="Main model calls vs. hidden flash-lite">Chamadas Chef vs. ajudante escondido</span></div>
+<div class="metric-pill"><strong data-en="22 Orders / 8m09s">22 Pedidos / Rush</strong><span data-en="Simultaneous orders · zero duplicates">Pedidos simultâneos · 0 duplicidades</span></div>
+<div class="metric-pill"><strong data-en="9/9 Tests + VAR">9/9 Testes + VAR</strong><span data-en="Claude Code (&lt;300ms), Codex (0 holes), DeepSeek">Claude Code (&lt;300ms), Codex (0 furos), DeepSeek</span></div>
+</div>
 </section>
-<nav aria-label="Labs" class="jump"><a href="#corrida" data-en="01 Race">01 Corrida</a><a href="#planner">02 Planner</a><a href="#subagentes" data-en="03 Subagents">03 Subagentes</a><a href="#desafio" data-en="04 Challenge">04 Desafio</a><a href="#auditor" data-en="05 Auditor">05 Auditor</a></nav>
+<nav aria-label="Labs" class="jump"><a href="#corrida" data-en="01 Race">01 Corrida</a><a href="#planner">02 Planner</a><a href="#subagentes" data-en="03 Subagents">03 Subagentes</a><a href="#desafio" data-en="04 Challenge">04 Desafio</a><a href="#auditor" data-en="05 Auditor">05 Auditor</a><a href="#escalacao" data-en="06 Squad &amp; VAR">06 Escalação &amp; VAR</a></nav>
 
 <section class="panel" id="corrida" aria-labelledby="race-title">
 <div class="heading"><p class="eyebrow">LAB 01 / DESAFIO DO VÍDEO</p><span class="badge" data-en="SIMULATION">SIMULAÇÃO</span></div>
@@ -40,7 +51,7 @@
 <li><strong>Arquivista</strong>: Banco SQLite e histórico (<code>src/db.js</code> + <code>db/schema.sql</code>)</li>
 <li><strong>Chapeiro</strong>: Tela da cozinha ao vivo (<code>public/cozinha.html</code> + <code>public/cozinha.js</code>)</li>
 <li><strong>Locutor</strong>: Painel do balcão e senhas (<code>public/balcao.html</code> + <code>public/balcao.js</code>)</li>
-<li><strong>Fiscal</strong>: Testes, deduplicação e hora do rush (<code>tests/e2e.test.js</code> + <code>npm run rush</code>)</li>
+<li><strong>Fiscal</strong>: Testes, duplicação e rush 22 (<code>tests/e2e.test.js</code> + <code>npm test</code>)</li>
 <li class="round2" data-en="Round 2 (rematch): courier → public/motoboy.html + public/motoboy.js; delivery with states em_entrega → entregue"><strong>Rodada 2 (revanche)</strong>: motoboy → <code>public/motoboy.html</code> + <code>public/motoboy.js</code>; entrega com estados <code>em_entrega</code> → <code>entregue</code></li>
 </ul>
 </article>
@@ -137,7 +148,7 @@
 <td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
 </tr>
 <tr data-piece="fiscal">
-<td><strong>Fiscal</strong> (Testes &amp; rush 20)</td>
+<td><strong>Fiscal</strong> (Testes &amp; rush 22)</td>
 <td><select class="role-select" data-phase="read"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
 <td><select class="role-select" data-phase="impl"><option value="ajudante" selected>Ajudante (leve)</option><option value="chef">Chef (principal)</option></select></td>
 <td><select class="role-select" data-phase="rev"><option value="chef" selected>Chef (principal)</option><option value="ajudante">Ajudante (leve)</option></select></td>
@@ -156,7 +167,7 @@
 <p id="subagent-msg" class="mono readout-msg" role="status"></p>
 
 <p class="eyebrow" data-en="SIMULATED AGENT EXECUTION">EXECUÇÃO SIMULADA DOS AGENTES</p>
-<div class="controls"><button id="task-garcom" data-en="Waiter (Mobile menu)">Garçom (Cardápio)</button><button id="task-caixa" data-en="Cashier (Orders API)">Caixa (API)</button><button id="task-arquivista" data-en="Archivist (SQLite)">Arquivista (SQLite)</button><button id="task-chapeiro" data-en="Grill Cook (Kitchen screen)">Chapeiro (Cozinha)</button><button id="task-locutor" data-en="Announcer (Counter)">Locutor (Balcão)</button><button id="task-fiscal" data-en="Inspector (Rush 20)">Fiscal (Rush 20)</button></div>
+<div class="controls"><button id="task-garcom" data-en="Waiter (Mobile menu)">Garçom (Cardápio)</button><button id="task-caixa" data-en="Cashier (Orders API)">Caixa (API)</button><button id="task-arquivista" data-en="Archivist (SQLite)">Arquivista (SQLite)</button><button id="task-chapeiro" data-en="Grill Cook (Kitchen screen)">Chapeiro (Cozinha)</button><button id="task-locutor" data-en="Announcer (Counter)">Locutor (Balcão)</button><button id="task-fiscal" data-en="Inspector (Rush 22)">Fiscal (Rush 22)</button></div>
 <pre id="terminal" tabindex="0" role="status" aria-atomic="true" data-en="Select a burger deliverable to view the simulated terminal output.">Selecione uma entrega da hamburgueria para visualizar a saída simulada no terminal.</pre>
 <div class="diagrams">
 <figure><img src="assets/sims/segunda-opiniao.svg" alt="Uma proposta recebe uma revisão independente antes da decisão." data-alt-en="A proposal gets an independent review before the decision."><figcaption data-en="Second opinion">Segunda opinião</figcaption></figure>
@@ -217,15 +228,54 @@ rule: O Chef nunca descasca batata — busca e leitura sempre com flash-lite.
 <div id="audit-result" class="readout" role="status"></div>
 </section>
 
+<section class="panel" id="escalacao" aria-labelledby="squad-title">
+<div class="heading"><p class="eyebrow">LAB 06 / SELEÇÃO, REVANCHE &amp; O VAR DAS IAS</p><span class="badge" data-en="VIDEO V5 SIMULATION">SIMULAÇÃO VÍDEO V5</span></div>
+<h2 id="squad-title" data-en="Build your AI Squad, 28 Reserves Rematch &amp; AI VAR">Monte a sua Escalação, Revanche dos 28 Reservas &amp; O VAR das IAs</h2>
+<p data-en="Compare Round 1 (6 swarm starters, 91% → 85%), Round 2 (delivery rematch with 28 reserve legends up to Taffarel, 85% → 73%) and an optimized setup with Claude Code, Codex and DeepSeek VAR via Chat Bridge.">Compare a Rodada 1 (6 titulares do swarm, 91% → 85%), a Rodada 2 (revanche do motoboy com 28 craques reservas até o Taffarel, 85% → 73%) e a escalação ideal com Claude Code, Codex e o VAR do DeepSeek pelo Chat Bridge.</p>
+
+<div class="showcase-grid">
+<figure><img src="assets/brand/arquitetura-6-agentes.webp" alt="Diagrama das 6 estações da hamburgueria conectadas por SSE e rush de 22 pedidos" data-alt-en="Diagram of the 6 burger shop stations connected via SSE under a 22-order rush"><figcaption data-en="6 /swarm stations · CONTRATO_PEDIDO.md + 22-order rush">6 estações no /swarm · CONTRATO_PEDIDO.md + rush de 22 pedidos</figcaption></figure>
+<figure><img src="assets/brand/selecao-escalacao.webp" alt="Formação tática da Seleção IA com #10 decisor, lateral Cafu veloz e banco de reservas contra HTTP 429" data-alt-en="AI Squad formation with #10 striker decider, fast wingback Cafu and reserve bench against HTTP 429"><figcaption data-en="Vero Hub lineup: Pelé/Tostão (#10), Cafu (hidden flash-lite) &amp; 429 bench">Escalação: Pelé/Tostão (#10), Cafu (flash-lite escondido) e banco 429</figcaption></figure>
+<figure><img src="assets/brand/revanche-motoboy-var.webp" alt="Cena dividida com motoboy entregador e 28 robôs reservas na esquerda, e árbitro VAR verificando UUID de pedido na direita" data-alt-en="Split screen showing delivery courier with 28 reserve robots on the left and AI VAR referee verifying order UUID on the right"><figcaption data-en="Round 2 rematch (28 reserves to Taffarel) &amp; DeepSeek VAR review">Revanche com motoboy (28 reservas até Taffarel) + VAR das IAs</figcaption></figure>
+<figure><img src="assets/sims/rush-quota-sim.gif" alt="Animação da telemetria mostrando 22 pedidos no rush enquanto a barra de cota Pro termina verde em 73%" data-alt-en="Telemetry animation showing 22 rush orders while Pro quota battery finishes green at 73%"><figcaption data-en="Quota telemetry animation: 91% → 85% → 73% remaining after 2 rounds">Animação real do vídeo: cota vai de 91% → 85% → 73% após 2 rodadas</figcaption></figure>
+</div>
+
+<div class="controls">
+<button class="primary" id="scheme-titulares" type="button" data-en="Round 1: 6 Starters (-6 pts)">Rodada 1: 6 Titulares (-6 pts)</button>
+<button id="scheme-revanche28" type="button" data-en="Round 2: 28 Reserves (-11 pts)">Rodada 2: 28 Reservas (-11 pts)</button>
+<button id="scheme-selecao_ideal" type="button" data-en="Optimized Lineup (-4 pts)">Seleção Ideal (-4 pts)</button>
+<label><span data-en="Club / Provider">Clube / Provedor</span> <select id="squad-club"><option value="omniroute">OmniRoute (localhost:20128/v1)</option><option value="deepseek">DeepSeek API + Web VAR</option><option value="groq">Groq (Qwen 3.8 27B / GPT-OSS 120B)</option><option value="openrouter">OpenRouter (Haiku / MiMo / Muse)</option><option value="aistudio">Google AI Studio + Cotas Grátis</option><option value="verohub_pool">Vero Hub (Pool Multi-Conta + Reservas)</option></select></label>
+</div>
+
+<div class="quota-meter" aria-hidden="true"><div class="quota-fill" id="squad-quota-bar" style="width:85%"></div></div>
+<div id="squad-result" class="readout" role="status" aria-live="polite"></div>
+
+<div class="controls">
+<button class="primary" id="btn-copy-squad" type="button" data-en="Copy Squad Setup (GEMINI.md)">Copiar Escalação (GEMINI.md)</button>
+<span id="squad-msg" class="mono readout-msg" role="status"></span>
+</div>
+
+<div class="var-box">
+<p class="eyebrow" data-en="THE AI VAR · 3-TAP TEST (&lt; 300ms)">O VAR DAS IAS · TESTE DOS 3 TOQUES (&lt; 300ms)</p>
+<p data-en="In the video, DeepSeek via Chat Bridge answered “1 order with idempotency” — but suggested a “key per click”. Toggle the key mode and replay Claude Code’s 3-tap rush test:">No vídeo, o DeepSeek pelo Chat Bridge acertou “1 pedido com idempotência” — mas sugeriu “chave por clique”. Teste os dois modos na suíte do Claude Code:</p>
+<div class="controls">
+<label><span data-en="Key rule">Regra da chave</span> <select id="var-mode"><option value="por_compra" data-en="chave_toque per purchase attempt (Real Contract)">chave_toque por tentativa de compra (Contrato Real)</option><option value="por_clique" data-en="Key per click (Unreviewed VAR trap)">Chave por clique (Sugestão do VAR sem revisão)</option></select></label>
+<button class="primary" id="var-tap-btn" type="button" data-en="Simulate 3 quick taps (&lt; 300ms)">Simular 3 toques rápidos (&lt; 300ms)</button>
+</div>
+<pre id="var-terminal" tabindex="0" role="status" aria-live="polite"></pre>
+</div>
+</section>
+
 <section class="panel facts" id="fatos" aria-labelledby="facts-title">
 <p class="eyebrow" data-en="REFERENCE / NOT A SIMULATION">REFERÊNCIA / NÃO É SIMULAÇÃO</p>
-<h2 id="facts-title" data-en="What the Vero Hub actually does">O que o Vero Hub faz de fato</h2>
+<h2 id="facts-title" data-en="What the Vero Hub and the real example actually do">O que o Vero Hub e o código real do vídeo fazem de fato</h2>
 <ul>
 <li data-en="The default proxy has a 32 MiB buffer. The 100 MiB limits apply to incoming request bodies on the Anthropic and Responses gateways.">O proxy padrão tem buffer de 32 MiB. Os limites de 100 MiB são de entrada nos gateways Anthropic e Responses.</li>
 <li data-en="The default preventive threshold is 85% and can be configured.">O limiar preventivo padrão é 85% e pode ser configurado.</li>
 <li data-en="The Hub retries with an identical body before it starts responding to the client. If every route fails, the client can get a final 429.">O Hub faz nova tentativa com corpo idêntico antes de começar a resposta ao cliente. Se todas as rotas falharem, o cliente pode receber um 429 final.</li>
 <li data-en="In basic mode (no license, trial ended) the request stays on the active account: no proactive switch and no rotation, so the 429 reaches the client. With the license or trial, the Hub can switch accounts. Source: internal/proxy/failover.go (Vero Hub, commit 07c4d12).">No modo básico (sem licença e com o teste encerrado), o pedido fica na conta ativa: sem troca preventiva e sem rotação, então o 429 chega ao cliente. Com licença ou no período de teste, o Hub pode trocar de conta. Fonte: internal/proxy/failover.go (Vero Hub, commit 07c4d12).</li>
-<li data-en="Chat Bridge offers nine drivers.">O Chat Bridge oferece nove drivers.</li>
+<li data-en="Chat Bridge offers nine drivers (used in the video’s DeepSeek VAR review).">O Chat Bridge oferece nove drivers (usado no vídeo para consultar o DeepSeek como VAR sem gastar cota da IDE).</li>
+<li><span data-en="Real burger shop code from the video: ">Código real da hamburgueria gravada no vídeo: </span><a href="examples/hamburgueria-6-agentes/CONTRATO_PEDIDO.md">CONTRATO_PEDIDO.md</a> · <a href="examples/hamburgueria-6-agentes/README.md" data-en="Setup guide (2 rounds + 9/9 tests)">Guia de execução (2 rodadas + 9/9 testes)</a></li>
 </ul>
 </section>
 </main>
